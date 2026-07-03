@@ -15,16 +15,16 @@
 // It only runs if the browser supports service workers (all modern browsers do).
 
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker
-      .register("/sw.js")
-      .then((registration) => {
-        console.log("[PWA] Service worker registered:", registration.scope);
-      })
-      .catch((err) => {
-        console.warn("[PWA] Service worker registration failed:", err);
-      });
-  });
+  // Register immediately — don't wait for load event
+  // beforeinstallprompt can fire before load on Android Chrome
+  navigator.serviceWorker
+    .register("/sw.js")
+    .then((registration) => {
+      console.log("[PWA] Service worker registered:", registration.scope);
+    })
+    .catch((err) => {
+      console.warn("[PWA] Service worker registration failed:", err);
+    });
 }
 
 

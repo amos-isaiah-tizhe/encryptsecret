@@ -35,9 +35,16 @@ messageEl.addEventListener("input", () => {
   charCountEl.classList.toggle("over", count >= MAX_CHARS);
 });
 
-// Pastebin sanitizes script injections but keeps < > for code display
+// Pastebin: only block actual HTML event injection patterns.
+// We preserve < > and = because code snippets need them.
 function sanitizeInput(str) {
-  return str.replace(/javascript:/gi, "").replace(/on\w+\s*=/gi, "");
+  // Only strip patterns that look like HTML attribute injection:
+  // onclick="..." onerror='...' onload="..." etc.
+  // The key is the quote after = which distinguishes HTML attributes
+  // from normal JavaScript assignments like: button.onclick = fn
+  return str
+    .replace(/javascript\s*:/gi, "")           // block javascript: URIs
+    .replace(/on\w+\s*=\s*["'`]/gi, "");       // only strip on*="  on*='  on*=`
 }
 
 togglePwBtn.addEventListener("click", () => {

@@ -2,7 +2,7 @@
 
 **Secrets that vanish after reading. End-to-end encrypted notes, passwords, and code snippets.**
 
-Live site → [encryptsecret.netlify.app](https://encryptsecret.netlify.app/)
+Live site → [encryptsecret.onexportalhq.com](https://encryptsecret.onexportalhq.com/)
 
 ---
 
@@ -15,15 +15,15 @@ EncryptSecret is my second JavaScript project — the first was a weather app, y
 **Author:** Amos Isaiah Tizhe
 **Brand:** OneXportal
 
-| Platform | Link |
-|---|---|
-| GitHub | [@amosisaiahtizhe](https://github.com/amosisaiahtizhe) |
-| Twitter / X | [@isaiahamostizhe](https://twitter.com/isaiahamostizhe) |
-| Instagram | [@amosisaiahtizhe](https://instagram.com/amosisaiahtizhe) |
-| LinkedIn | [@amosisaiahtizhe](https://linkedin.com/in/amosisaiahtizhe) |
-| WhatsApp | [+2348137631164](https://wa.me/2348137631164) |
-| Telegram | [@amosisaiahtizhe](https://t.me/amosisaiahtizhe) |
-| Email | [amosisaiahtizhe@gmail.com](mailto:amosisaiahtizhe@gmail.com) |
+| Platform    | Link                                                          |
+| ----------- | ------------------------------------------------------------- |
+| GitHub      | [@amosisaiahtizhe](https://github.com/amosisaiahtizhe)        |
+| Twitter / X | [@isaiahamostizhe](https://twitter.com/isaiahamostizhe)       |
+| Instagram   | [@amosisaiahtizhe](https://instagram.com/amosisaiahtizhe)     |
+| LinkedIn    | [@amosisaiahtizhe](https://linkedin.com/in/amosisaiahtizhe)   |
+| WhatsApp    | [+2348137631164](https://wa.me/2348137631164)                 |
+| Telegram    | [@amosisaiahtizhe](https://t.me/amosisaiahtizhe)              |
+| Email       | [amosisaiahtizhe@gmail.com](mailto:amosisaiahtizhe@gmail.com) |
 
 ---
 
@@ -32,12 +32,15 @@ EncryptSecret is my second JavaScript project — the first was a weather app, y
 EncryptSecret is a suite of three privacy tools — all built on the same idea: encrypt in the browser, share a link, self-destruct after reading.
 
 ### 🔐 Encrypted Notes (`index.html`)
+
 Write a private message, encrypt it in your browser, get a one-time link. The recipient reads it, it deletes itself. Nobody — not even the server — ever sees the plaintext.
 
 ### 🔑 EncryptPass (`encryptpass.html`)
+
 Share passwords, API keys, PINs and credentials via a one-time link that permanently self-destructs the moment it's opened. Replaces sending credentials over WhatsApp or email where they stay forever.
 
 ### `</>` Private Pastebin (`pastebin.html`)
+
 Share encrypted code snippets, config files, and error logs up to 20,000 characters. Unlike public pastebins, content is AES-256 encrypted before storage and deleted permanently after reading.
 
 ---
@@ -78,37 +81,38 @@ Share encrypted code snippets, config files, and error logs up to 20,000 charact
 
 ## Tech Stack
 
-| Layer | Tool |
-|---|---|
-| Frontend | HTML, CSS, Vanilla JavaScript (ES Modules) |
+| Layer      | Tool                                                          |
+| ---------- | ------------------------------------------------------------- |
+| Frontend   | HTML, CSS, Vanilla JavaScript (ES Modules)                    |
 | Encryption | Web Crypto API — AES-GCM 256-bit, PBKDF2 (310,000 iterations) |
-| Database | [Supabase](https://supabase.com) (PostgreSQL, free tier) |
-| Hosting | [Netlify](https://netlify.com) |
-| Serverless | Netlify Functions (server-side IP detection) |
-| PWA | Service Worker + Web App Manifest |
+| Database   | [Supabase](https://supabase.com) (PostgreSQL, free tier)      |
+| Hosting    | [Netlify](https://netlify.com)                                |
+| Serverless | Netlify Functions (server-side IP detection)                  |
+| PWA        | Service Worker + Web App Manifest                             |
 
 ---
 
 ## Security Architecture
 
-| Layer | What it does |
-|---|---|
-| AES-256-GCM | Encrypts content in the browser before transmission |
-| URL hash key | Random key for passwordless content — never sent to server |
-| PBKDF2 (310k iterations) | Derives strong encryption keys from passwords |
-| Content Security Policy | Blocks unauthorized scripts and connections |
-| Supabase RLS | Prevents bulk reads, restricts updates to view_count only |
-| Rolling rate limit | Max 3 creations/60s per IP — stops bot bursts |
-| Netlify function IP | Server-side IP — cannot be spoofed from the browser |
-| pg_cron auto-delete | All notes deleted after 8 days regardless of status |
-| Input sanitization | Strips HTML tags, javascript: URIs, inline event handlers |
-| Expiry whitelist | Validates expiry against allowed values before saving |
+| Layer                    | What it does                                               |
+| ------------------------ | ---------------------------------------------------------- |
+| AES-256-GCM              | Encrypts content in the browser before transmission        |
+| URL hash key             | Random key for passwordless content — never sent to server |
+| PBKDF2 (310k iterations) | Derives strong encryption keys from passwords              |
+| Content Security Policy  | Blocks unauthorized scripts and connections                |
+| Supabase RLS             | Prevents bulk reads, restricts updates to view_count only  |
+| Rolling rate limit       | Max 3 creations/60s per IP — stops bot bursts              |
+| Netlify function IP      | Server-side IP — cannot be spoofed from the browser        |
+| pg_cron auto-delete      | All notes deleted after 8 days regardless of status        |
+| Input sanitization       | Strips HTML tags, javascript: URIs, inline event handlers  |
+| Expiry whitelist         | Validates expiry against allowed values before saving      |
 
 ---
 
 ## Changelog
 
 ### Rename — SafeNote → EncryptSecret
+
 Renamed after finding another project using the SafeNote name. EncryptSecret aligns with the OneXportal brand namespace (`OneXp` prefix) ahead of domain registration.
 
 ---
@@ -217,16 +221,16 @@ Added full Progressive Web App support:
 
 ## Pages
 
-| Page | File | Purpose |
-|---|---|---|
-| Create note | `index.html` | Write and encrypt a self-destructing note |
-| Read note | `read.html` | Decrypt and view a note via link |
-| EncryptPass | `encryptpass.html` | Create a one-time password share link |
-| Read password | `read-encryptpass.html` | Decrypt and view a shared password |
-| Private Pastebin | `pastebin.html` | Create an encrypted code/text paste |
-| Read paste | `read-pastebin.html` | Decrypt and view a paste |
-| Help & Support | `support.html` | FAQ, usage guide, contact |
-| 404 redirect | `404.html` | Handles clean URL redirects for all tools |
+| Page             | File                    | Purpose                                   |
+| ---------------- | ----------------------- | ----------------------------------------- |
+| Create note      | `index.html`            | Write and encrypt a self-destructing note |
+| Read note        | `read.html`             | Decrypt and view a note via link          |
+| EncryptPass      | `encryptpass.html`      | Create a one-time password share link     |
+| Read password    | `read-encryptpass.html` | Decrypt and view a shared password        |
+| Private Pastebin | `pastebin.html`         | Create an encrypted code/text paste       |
+| Read paste       | `read-pastebin.html`    | Decrypt and view a paste                  |
+| Help & Support   | `support.html`          | FAQ, usage guide, contact                 |
+| 404 redirect     | `404.html`              | Handles clean URL redirects for all tools |
 
 ---
 
@@ -359,4 +363,4 @@ No server means nothing to hack, nothing to maintain, and nothing that can log y
 
 ---
 
-*Built by [Amos Isaiah Tizhe](https://github.com/amosisaiahtizhe) — [OneXportal](https://OneXportalhub.com)*
+_Built by [Amos Isaiah Tizhe](https://github.com/amosisaiahtizhe) — [OneXportal](https://OneXportalhub.com)_

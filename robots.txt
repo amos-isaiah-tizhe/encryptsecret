@@ -1,6 +1,6 @@
 # EncryptSecret — robots.txt
 # Tells search engine bots and AI crawlers which pages to index.
-# Hosted at: https://encryptsecret.netlify.app/robots.txt
+# Hosted at: https://encryptsecret.onexportalhq.com/robots.txt
 
 # ── Allow all major search engines
 User-agent: Googlebot
@@ -56,4 +56,4 @@ Disallow: /read-encryptpass.html
 Disallow: /read-pastebin.html
 
 # ── Sitemap location
-Sitemap: https://encryptsecret.netlify.app/sitemap.xml
+Sitemap: https://encryptsecret.onexportalhq.com/sitemap.xml

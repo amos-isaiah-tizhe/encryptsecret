@@ -33,7 +33,6 @@ const SHELL_FILES = [
   "/assets/js/pastebin_read.js",
   "/assets/img/icon-192.png",
   "/assets/img/icon-512.png",
-  "/assets/img/og-image.png",
   "/site.webmanifest",
 ];
 
