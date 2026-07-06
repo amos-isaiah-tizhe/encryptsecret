@@ -173,14 +173,20 @@ button {
 .logo-icon {
   width: 46px;
   height: 46px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--accent), #a07cff);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  box-shadow: 0 0 18px var(--accent-glow);
   flex-shrink: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.logo-icon img {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
 }
 
 .logo-accent {
