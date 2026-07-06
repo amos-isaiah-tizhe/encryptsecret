@@ -81,10 +81,7 @@ function showInstallBanner() {
     <div class="pwa-banner-inner">
       <div class="pwa-banner-left">
         <div class="pwa-banner-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          </svg>
+          <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
         </div>
         <div class="pwa-banner-text">
           <strong>Install EncryptSecret</strong>
@@ -166,10 +163,7 @@ function showIosBanner() {
     <div class="pwa-banner-inner">
       <div class="pwa-banner-left">
         <div class="pwa-banner-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          </svg>
+          <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
         </div>
         <div class="pwa-banner-text">
           <strong>Install EncryptSecret</strong>
@@ -253,22 +247,21 @@ function injectBannerStyles() {
     }
 
     .pwa-banner-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: rgba(144,111,229,0.12);
-      border: 1px solid rgba(144,111,229,0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: #906fe5;
-    }
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
 
-    .pwa-banner-icon svg {
-      width: 20px;
-      height: 20px;
-    }
+    .pwa-banner-icon img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+}
 
     .pwa-banner-text {
       display: flex;
