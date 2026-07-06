@@ -81,7 +81,7 @@ function showInstallBanner() {
     <div class="pwa-banner-inner">
       <div class="pwa-banner-left">
         <div class="pwa-banner-icon">
-          <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+          <img src="/assets/img/icon-192.png" alt="EncryptSecret Logo">
         </div>
         <div class="pwa-banner-text">
           <strong>Install EncryptSecret</strong>
@@ -163,7 +163,7 @@ function showIosBanner() {
     <div class="pwa-banner-inner">
       <div class="pwa-banner-left">
         <div class="pwa-banner-icon">
-          <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+          <img src="/assets/img/icon-192.png" alt="EncryptSecret Logo">
         </div>
         <div class="pwa-banner-text">
           <strong>Install EncryptSecret</strong>
