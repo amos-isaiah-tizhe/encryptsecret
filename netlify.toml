@@ -6,6 +6,11 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Netlify's secrets scan fails the build if any env-var VALUE appears in the repo or build output.
+  # MONGODB_DB is only a database name ("encryptsecret"), the same word as the project name that is
+  # used all over the code and docs, so it always false-positives. It is not a secret.
+  # Do NOT add MONGODB_URI or IP_HASH_SECRET here: those are real secrets and must stay scanned.
+  SECRETS_SCAN_OMIT_KEYS = "MONGODB_DB"
 
 [functions]
   node_bundler = "esbuild"

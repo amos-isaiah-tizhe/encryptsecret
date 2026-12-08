@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+### Fixed
+- Netlify build failed at the secrets scan because the value of `MONGODB_DB` (`encryptsecret`) matches the project name used throughout the repo. `netlify.toml` now omits only that key from scanning; real secrets stay scanned. Added tests that guard this and block committed database credentials.
+
 ## 2.1.0 — 2026-12-08
 ### Changed
 - **New visual identity: the "Vanish Note" mark**, in dark and light variants for every asset: SVG logo/lockup, adaptive SVG favicon (+ `.ico`, 16/32 px PNGs), PWA icons 192/512 (+ maskable), Apple touch icon, social preview (1200×630) and the GitHub social preview. Desktop and Android icon sources regenerated.

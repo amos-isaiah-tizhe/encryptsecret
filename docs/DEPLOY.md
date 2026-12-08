@@ -18,7 +18,7 @@ The API runs as a Netlify Function (`netlify/functions/api.mjs`) and is the **on
 | Variable | Value |
 |---|---|
 | `MONGODB_URI` | your Atlas connection string |
-| `MONGODB_DB` | `encryptsecret` |
+| `MONGODB_DB` | *(optional)* database name; defaults to `encryptsecret`, so you can simply leave it unset |
 | `IP_HASH_SECRET` | output of `openssl rand -hex 32` |
 | `ALLOWED_ORIGINS` | *(optional)* extra browser origins allowed to call the API |
 
@@ -26,6 +26,9 @@ The API runs as a Netlify Function (`netlify/functions/api.mjs`) and is the **on
 4. In Atlas → **Browse Collections** you'll see `notes`, `receipts`, `rate_limits` after first use, each with a TTL index on `expiresAt`/`purgeAt` (created automatically on first request).
 
 If you change `SITE_URL`/domain, update `web/assets/js/config.js` (`SITE_URL`) and the URLs in the HTML meta tags and `sitemap.xml`.
+
+### If the build fails with "Secrets scanning found secrets"
+Netlify fails a build when the *value* of any environment variable appears in your repo. `MONGODB_DB=encryptsecret` always matches (it is also the project name), so `netlify.toml` sets `SECRETS_SCAN_OMIT_KEYS = "MONGODB_DB"`. That is safe: it is a database name, not a secret. If the scan ever reports `MONGODB_URI` or `IP_HASH_SECRET`, that is real: a secret was committed. Rotate it immediately (new Atlas password, new `openssl rand -hex 32`) and remove it from git history.
 
 ## 3. Cutting over from Supabase
 Old notes use a different format and aren't migrated. Stop sharing new Supabase links, wait for existing ones to expire (≤ 8 days) or accept they will fail, deploy this version, then **delete the Supabase project** (or rotate its keys) so the old public anon key stops being a target.
