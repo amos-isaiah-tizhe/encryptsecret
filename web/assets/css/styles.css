@@ -1090,3 +1090,13 @@ select option {
 .legal p, .legal li { color: var(--text-muted); font-size: 0.92rem; }
 .legal .updated { color: var(--text-dim); font-size: 0.8rem; }
 .not-found { text-align: center; padding: 18vh 20px 0; }
+
+/* ── brand mark: theme-aware pair (dark/light SVG) ── */
+.logo-icon img { border-radius: 0; object-fit: contain; }
+/* (.logo-icon img is display:block, so these need higher specificity than that rule) */
+.logo-icon .logo-mark--light { display: none; }
+body.light-mode .logo-icon .logo-mark--dark { display: none; }
+body.light-mode .logo-icon .logo-mark--light { display: block; }
+
+/* current page in the nav */
+.nav-link.active { color: var(--text); box-shadow: 0 2px 0 var(--accent); padding-bottom: 4px; }

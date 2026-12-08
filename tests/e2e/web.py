@@ -68,6 +68,16 @@ with sync_playwright() as p:
     check("link without #key shows an error, doesn't burn", inc.is_visible("#stateError"))
     check("…and the note is still readable with the full link", read(nl).is_visible("#stateRevealed"))
 
+    # 5b. brand: theme-aware header mark + favicons served with the right types
+    hp=ctx.new_page(); watch(hp); hp.goto(B+"/index.html"); hp.wait_for_selector(".logo-mark--dark")
+    check("header shows the dark mark in dark mode", hp.is_visible(".logo-mark--dark") and not hp.is_visible(".logo-mark--light"))
+    hp.click("#themeToggle")
+    check("header switches to the light mark in light mode", hp.is_visible(".logo-mark--light") and not hp.is_visible(".logo-mark--dark"))
+    hp.screenshot(path="/tmp/header-light.png", clip={"x":0,"y":0,"width":900,"height":110})
+    for path,ctype in (("/favicon.svg","image/svg+xml"),("/favicon.ico","image/"),("/assets/img/og-image.png","image/png"),("/assets/brand/logo-dark.svg","image/svg+xml")):
+        r=hp.request.get(B+path); check(f"{path} served ({ctype})", r.status==200 and r.headers.get("content-type","").startswith(ctype), str(r.status))
+    check("favicon + manifest declared in <head>", hp.locator("link[rel=icon][href='/favicon.svg']").count()==1)
+
     # 6. static pages load; no CSP violations anywhere
     for path in ["/download.html","/privacy.html","/terms.html","/support.html","/404.html","/nope"]:
         q=ctx.new_page(); watch(q); resp=q.goto(B+path); q.wait_for_timeout(300)

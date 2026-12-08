@@ -1,8 +1,8 @@
 {
   "name": "encryptsecret-desktop",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
-  "description": "EncryptSecret desktop app — end-to-end encrypted, self-destructing secrets.",
+  "description": "EncryptSecret desktop app \u2014 end-to-end encrypted, self-destructing secrets.",
   "author": "Amos Isaiah Tizhe <amosisaiahtizhe@gmail.com>",
   "license": "MIT",
   "main": "main.cjs",
@@ -18,11 +18,27 @@
   "build": {
     "appId": "com.onexportal.encryptsecret",
     "productName": "EncryptSecret",
-    "copyright": "Copyright © 2026 Amos Isaiah Tizhe",
-    "directories": { "output": "release", "buildResources": "build" },
-    "files": ["main.cjs", "app/**"],
+    "copyright": "Copyright \u00a9 2026 Amos Isaiah Tizhe",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "app/**"
+    ],
     "asar": true,
-    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.ico" },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
     "nsis": {
       "oneClick": false,
       "perMachine": false,

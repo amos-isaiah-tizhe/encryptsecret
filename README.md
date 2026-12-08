@@ -1,6 +1,9 @@
 <div align="center">
 
-# EncryptSecret
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="web/assets/brand/logo-dark.svg">
+  <img alt="EncryptSecret" src="web/assets/brand/logo-light.svg" height="72">
+</picture>
 
 **End-to-end encrypted secrets that vanish after reading.**
 Notes · passwords · private pastes — in the browser, on Windows, on Android, or from the command line.

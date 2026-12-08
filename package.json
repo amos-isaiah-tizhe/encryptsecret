@@ -1,11 +1,13 @@
 {
   "name": "encryptsecret",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "End-to-end encrypted, self-destructing notes, passwords and pastes. Web, Windows and Android.",
   "type": "module",
   "private": true,
   "license": "MIT",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test \"tests/**/*.test.mjs\"",
     "dev": "node server/standalone.mjs",
