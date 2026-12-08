@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Download the EncryptSecret desktop app for Windows and the Android app. Open source, signed builds with published checksums." />
+  <title>EncryptSecret — Download for Windows & Android</title>
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#906fe5" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="page-wrapper">
+    <header class="site-header">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">
+          <img src="/assets/img/icon-192.png" alt="EncryptSecret Logo">
+        </span>
+        Encrypt<span class="logo-accent">Secret</span>
+      </a>
+      <nav class="site-nav">
+        <a href="index.html" class="nav-link">EncryptNote</a>
+        <a href="encryptpass.html" class="nav-link">EncryptPass</a>
+        <a href="pastebin.html" class="nav-link">Private PasteBin</a>
+        <a href="download.html" class="nav-link">Download</a>
+        <a href="support.html" class="nav-link">support</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle">
+        <i id="themeIcon" class="fa-solid fa-moon"></i>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </header>
+    <main class="legal">
+      <h1>Get the app</h1>
+      <p class="updated">The apps bundle the same code as the website, so the page logic can't change underneath you between visits. Every release lists SHA-256 checksums.</p>
+      <div class="dl-grid" id="dlGrid">
+        <section class="dl-card" data-os="windows">
+          <h3><i class="fa-brands fa-windows"></i> Windows</h3>
+          <p>Installer for Windows 10 and 11 (64-bit). Opens instantly and offline; creating and opening secrets needs a connection.</p>
+          <span class="dl-meta">EncryptSecret-Setup.exe</span>
+          <a class="btn-primary" href="https://github.com/amosisaiahtizhe/encryptsecret/releases/latest/download/EncryptSecret-Setup.exe" rel="noopener">Download .exe</a>
+        </section>
+        <section class="dl-card" data-os="android">
+          <h3><i class="fa-brands fa-android"></i> Android</h3>
+          <p>Direct APK install. Android will ask you to allow installs from your browser the first time; the APK is signed with the project's release key.</p>
+          <span class="dl-meta">EncryptSecret.apk</span>
+          <a class="btn-primary" href="https://github.com/amosisaiahtizhe/encryptsecret/releases/latest/download/EncryptSecret.apk" rel="noopener">Download .apk</a>
+        </section>
+        <section class="dl-card" data-os="ios">
+          <h3><i class="fa-brands fa-apple"></i> iPhone &amp; iPad</h3>
+          <p>No store app yet. Open this site in Safari, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong> for an app-like install.</p>
+          <a class="btn-primary" href="/">Open the web app</a>
+        </section>
+        <section class="dl-card" data-os="web">
+          <h3><i class="fa-solid fa-globe"></i> Browser</h3>
+          <p>Chrome, Edge and Android Chrome can install the site itself from the address bar. No download needed.</p>
+          <a class="btn-primary" href="/">Use in browser</a>
+        </section>
+      </div>
+      <div class="dl-verify">
+        <h2>Verify your download</h2>
+        <p>Compare the file's hash with <code>SHA256SUMS.txt</code> on the <a href="https://github.com/amosisaiahtizhe/encryptsecret/releases/latest" rel="noopener" target="_blank">release page</a>.
+        On Windows: <code>Get-FileHash .\EncryptSecret-Setup.exe -Algorithm SHA256</code>. On Linux/macOS: <code>sha256sum EncryptSecret.apk</code>.
+        With the GitHub CLI you can also check build provenance: <code>gh attestation verify EncryptSecret-Setup.exe --repo amosisaiahtizhe/encryptsecret</code>.</p>
+        <p>Windows may show a SmartScreen warning for new or unsigned releases. Check the checksum, then choose <em>More info → Run anyway</em> only if it matches.</p>
+        <p>Prefer to run your own copy? See <a href="https://github.com/amosisaiahtizhe/encryptsecret#self-hosting" rel="noopener" target="_blank">self-hosting</a> and the command-line tool in the repository.</p>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <p>
+        &copy; <span id="year"></span> EncryptSecret &mdash;
+        End-to-End Secret. <br>
+        <a href="index.html" class="footer-link">EncryptNote</a> •
+        <a href="encryptpass.html" class="footer-link">EncryptPass</a> •
+        <a href="pastebin.html" class="footer-link">Private Pastebin</a> •
+        <a href="support.html" class="footer-link">Support</a> •
+        <a href="download.html" class="footer-link">Download</a> •
+        <a href="privacy.html" class="footer-link">Privacy</a> •
+        <a href="terms.html" class="footer-link">Terms</a> •
+        <a href="https://github.com/amosisaiahtizhe/encryptsecret" class="footer-link" rel="noopener" target="_blank">Open source</a>
+      </p>
+      <p> Developed by | <a href="https://founder.onexportalhq.com/" target="_blank" class="author-link">Amos Isaiah
+          Tizhe — OneXportal</a></p>
+    </footer>
+  </div>
+  <script type="module" src="/assets/js/download.js"></script>
+  <script type="module" src="/assets/js/site.js"></script>
+</body>
+
+</html>

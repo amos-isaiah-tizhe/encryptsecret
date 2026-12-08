@@ -1,8 +1,33 @@
-.ssh/
+# secrets & signing material — never commit
+.env
+.env.*
+!.env.example
 *.pem
 *.key
-*.zip
-.env
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.p8
+google-services.json
+local.properties
+
+# build output
 node_modules/
-tmp/
-*.pub
+dist/
+release/
+desktop/app/
+desktop/release/
+mobile/android/
+mobile/ios/
+*.apk
+*.aab
+*.exe
+*.zip
+.netlify/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

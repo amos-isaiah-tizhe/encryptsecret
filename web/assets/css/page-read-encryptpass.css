@@ -1,0 +1,16 @@
+/* Password display — monospace, large, easy to read and copy */
+.password-box {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  background: var(--surface);
+  border: 1.5px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  color: var(--accent);
+  word-break: break-all;
+  text-align: center;
+  margin: 1rem 0;
+  user-select: all;
+}

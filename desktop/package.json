@@ -1,0 +1,33 @@
+{
+  "name": "encryptsecret-desktop",
+  "version": "2.0.0",
+  "private": true,
+  "description": "EncryptSecret desktop app — end-to-end encrypted, self-destructing secrets.",
+  "author": "Amos Isaiah Tizhe <amosisaiahtizhe@gmail.com>",
+  "license": "MIT",
+  "main": "main.cjs",
+  "scripts": {
+    "prepare:app": "node ../scripts/build-app.mjs && node -e \"require('fs').rmSync('app',{recursive:true,force:true});require('fs').cpSync('../dist/app','app',{recursive:true})\"",
+    "start": "npm run prepare:app && electron .",
+    "dist": "npm run prepare:app && electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.onexportal.encryptsecret",
+    "productName": "EncryptSecret",
+    "copyright": "Copyright © 2026 Amos Isaiah Tizhe",
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["main.cjs", "app/**"],
+    "asar": true,
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.ico" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "EncryptSecret-Setup.exe"
+    }
+  }
+}

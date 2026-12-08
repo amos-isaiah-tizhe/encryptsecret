@@ -1,0 +1,16 @@
+{
+  "name": "encryptsecret-mobile",
+  "version": "2.0.0",
+  "private": true,
+  "description": "EncryptSecret Android app (Capacitor wrapper around the bundled site).",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0"
+  }
+}

@@ -1,0 +1,5 @@
+textarea#message {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}

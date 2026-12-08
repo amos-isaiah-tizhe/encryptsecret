@@ -1,0 +1,117 @@
+# Publishes a GitHub Release (the "Releases" box in the repo sidebar) with:
+#   EncryptSecret-Setup.exe   Windows installer
+#   EncryptSecret.apk         signed Android package
+#   SHA256SUMS.txt            checksums (+ build-provenance attestations)
+# Trigger: push a tag like v2.0.0 (see docs/RELEASING.md). File names are stable on purpose so
+# https://github.com/<owner>/<repo>/releases/latest/download/<file> always works for the site's buttons.
+name: Release
+on:
+  push: { tags: ["v*"] }
+  workflow_dispatch:
+permissions: { contents: read }
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Tag must match package.json version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+
+  windows:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Stamp version
+        shell: bash
+        run: |
+          V="${GITHUB_REF_NAME#v}"; [ "$GITHUB_REF_TYPE" = "tag" ] || V="$(node -p "require('./package.json').version")"
+          cd desktop && npm version "$V" --no-git-tag-version --allow-same-version
+      - name: Build installer
+        working-directory: desktop
+        shell: bash
+        env:
+          # Optional Authenticode signing. Leave the secrets unset to build an unsigned installer.
+          CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+        run: |
+          npm install --no-audit --no-fund
+          npm run dist
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: desktop/release/EncryptSecret-Setup.exe, if-no-files-found: error }
+
+  android:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Require signing secrets (an unsigned APK cannot be installed)
+        env: { KS: "${{ secrets.ANDROID_KEYSTORE_B64 }}" }
+        run: test -n "$KS" || { echo "::error::Set ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD (see docs/RELEASING.md)"; exit 1; }
+      - name: Build web bundle
+        run: node scripts/build-app.mjs
+      - name: Create Android project
+        working-directory: mobile
+        env: { VERSION: "${{ github.ref_type == 'tag' && github.ref_name || '' }}" }
+        run: |
+          export VERSION="${VERSION#v}"
+          npm install --no-audit --no-fund
+          npx cap add android
+          node patch-android.mjs
+          npx @capacitor/assets generate --android
+          npx cap sync android
+      - name: Build release APK
+        working-directory: mobile/android
+        run: ./gradlew assembleRelease --no-daemon
+      - name: Align + sign
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          UNSIGNED="$(ls mobile/android/app/build/outputs/apk/release/*.apk | head -1)"
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          "$BT/zipalign" -p -f 4 "$UNSIGNED" "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" sign --ks "$RUNNER_TEMP/release.jks" --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out EncryptSecret.apk "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" verify --print-certs EncryptSecret.apk
+          rm -f "$RUNNER_TEMP/release.jks"
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: EncryptSecret.apk, if-no-files-found: error }
+
+  publish:
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions: { contents: write, id-token: write, attestations: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - name: Checksums
+        working-directory: out
+        run: sha256sum EncryptSecret-Setup.exe EncryptSecret.apk | tee SHA256SUMS.txt
+      - uses: actions/attest-build-provenance@v2
+        with: { subject-path: "out/EncryptSecret-Setup.exe\nout/EncryptSecret.apk" }
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            out/EncryptSecret-Setup.exe
+            out/EncryptSecret.apk
+            out/SHA256SUMS.txt
+          generate_release_notes: true
+          fail_on_unmatched_files: true

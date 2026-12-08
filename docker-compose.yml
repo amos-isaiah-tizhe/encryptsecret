@@ -1,0 +1,25 @@
+# Self-host: set IP_HASH_SECRET, MONGO_ROOT_PASSWORD and MONGO_PASSWORD in .env, then `docker compose up -d`.
+# Put a TLS-terminating reverse proxy (Caddy/nginx/Traefik) in front — the app itself speaks plain HTTP.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports: ["8888:8888"]
+    environment:
+      MONGODB_URI: mongodb://encryptsecret:${MONGO_PASSWORD:?set MONGO_PASSWORD}@mongo:27017/encryptsecret?authSource=encryptsecret
+      MONGODB_DB: encryptsecret
+      IP_HASH_SECRET: ${IP_HASH_SECRET:?set IP_HASH_SECRET}
+    depends_on: [mongo]
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?set MONGO_ROOT_PASSWORD}
+      APP_DB_PASSWORD: ${MONGO_PASSWORD:?set MONGO_PASSWORD}
+    volumes:
+      - mongo-data:/data/db
+      - ./docker/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    # not published to the host: only the app container can reach it
+volumes:
+  mongo-data:

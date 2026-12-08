@@ -1,0 +1,13 @@
+# One group for every crawler. (A crawler that has its own named group ignores the `*` group,
+# which is how the old file accidentally let named bots crawl the read pages.)
+User-agent: *
+Allow: /
+Disallow: /read.html
+Disallow: /read-encryptpass.html
+Disallow: /read-pastebin.html
+Disallow: /read
+Disallow: /read-encryptpass
+Disallow: /read-pastebin
+Disallow: /api/
+
+Sitemap: https://encryptsecret.onexportalhq.com/sitemap.xml

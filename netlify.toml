@@ -1,0 +1,26 @@
+[build]
+  publish   = "web"
+  functions = "netlify/functions"
+  # Tests gate every deploy: a failing test blocks the release.
+  command   = "npm test"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["mongodb"]
+
+# Clean URLs (replaces the old 404.html redirect script, which CSP would block)
+[[redirects]]
+  from = "/read"
+  to = "/read.html"
+  status = 200
+[[redirects]]
+  from = "/read-encryptpass"
+  to = "/read-encryptpass.html"
+  status = 200
+[[redirects]]
+  from = "/read-pastebin"
+  to = "/read-pastebin.html"
+  status = 200

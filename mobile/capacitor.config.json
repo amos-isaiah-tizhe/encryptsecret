@@ -1,0 +1,7 @@
+{
+  "appId": "com.onexportal.encryptsecret",
+  "appName": "EncryptSecret",
+  "webDir": "../dist/app",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false }
+}
