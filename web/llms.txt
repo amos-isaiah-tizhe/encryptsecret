@@ -1,7 +1,7 @@
 # EncryptSecret
 
 > End-to-end encrypted secret sharing. Messages, passwords, and code snippets
-> that self-destruct after reading. No account needed. No server ever sees plaintext. Open source (MIT): https://github.com/amosisaiahtizhe/encryptsecret
+> that self-destruct after reading. No account needed. No server ever sees plaintext. Open source (MIT): https://github.com/amos-isaiah-tizhe/encryptsecret
 
 ## What is EncryptSecret?
 
@@ -79,7 +79,7 @@ FAQ, step-by-step usage guide, and contact information.
 Name: Amos Isaiah Tizhe
 Brand: OneXportal
 Website: https://founder.onexportalhq.com
-GitHub: https://github.com/amosisaiahtizhe
+GitHub: https://github.com/amos-isaiah-tizhe
 Email: amosisaiahtizhe@gmail.com
 Country: Nigeria
 
