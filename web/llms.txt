@@ -94,3 +94,5 @@ Country: Nigeria
 ## License
 
 Open source. Built for public good. Free to use.
+- Notes and pastes can carry one encrypted file attachment up to 3 MB; pastes have syntax highlighting for 16 languages (language is encrypted too)
+- No third-party requests: fonts and icons are self-hosted

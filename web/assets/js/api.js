@@ -8,9 +8,9 @@ export class ApiError extends Error {
   }
 }
 
-async function request(path, { method = "GET", body, headers } = {}) {
+async function request(path, { method = "GET", body, headers, timeoutMs = 20_000 } = {}) {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 20_000);
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetch(API_BASE.replace(/\/$/, "") + path, {
       method,
@@ -28,7 +28,7 @@ async function request(path, { method = "GET", body, headers } = {}) {
   } finally { clearTimeout(timer); }
 }
 
-export const createNote  = (note) => request("/api/notes", { method: "POST", body: note });
+export const createNote  = (note) => request("/api/notes", { method: "POST", body: note, timeoutMs: 120_000 }); // files can be ~4 MB on a slow link
 export const peekNote    = (id)   => request(`/api/notes/${encodeURIComponent(id)}`);
 export const consumeNote = (id)   => request(`/api/notes/${encodeURIComponent(id)}/consume`, { method: "POST" });
 export const getStatus   = (id, token) => request(`/api/notes/${encodeURIComponent(id)}/status`, { headers: { "X-Status-Token": token } });
@@ -37,6 +37,7 @@ export function friendlyError(e) {
   if (e instanceof ApiError) {
     if (e.code === "rate_limited") return `You're going a bit fast. Please try again in ${e.retryAfter || 60} seconds.`;
     if (e.code === "network") return e.message;
+    if (e.status === 413) return "That is too large for the server. Try a smaller file.";
     if (e.status >= 500) return "The service is temporarily unavailable. Please try again shortly.";
     return e.message;
   }

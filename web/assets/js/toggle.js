@@ -1,3 +1,4 @@
+// Light/dark theme. The header is a shared partial: #themeToggle (button), #themeIcon (<svg><use>), #themeLabel.
 export function initThemeToggle() {
   const body = document.body;
   const icon = document.getElementById("themeIcon");
@@ -10,8 +11,9 @@ export function initThemeToggle() {
 
   function applyTheme(isLight) {
     body.classList.toggle("light-mode", isLight);
-    icon.className = isLight ? "fa-solid fa-sun" : "fa-solid fa-moon";
+    icon.querySelector("use").setAttribute("href", isLight ? "#i-sun" : "#i-moon");
     label.textContent = isLight ? "Light" : "Dark";
+    btn.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
   }
   applyTheme(read() === "light");
   btn.addEventListener("click", () => {

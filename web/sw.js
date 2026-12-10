@@ -2,14 +2,15 @@
 // Strategy: NETWORK-FIRST for pages/scripts/styles so security fixes reach users immediately
 // (the old cache-first worker could pin users to stale code); cache is only an offline fallback.
 // Never touched: /api/*, and the read pages (their URLs contain note IDs and must not be stored).
-const VERSION = "2.1.0";
+const VERSION = "3.0.0";
 const CACHE = `encryptsecret-${VERSION}`;
 const SHELL = [
   "/", "/index.html", "/encryptpass.html", "/pastebin.html", "/support.html", "/download.html", "/404.html",
   "/assets/css/styles.css",
   "/assets/js/site.js", "/assets/js/config.js", "/assets/js/constants.js", "/assets/js/crypto.js", "/assets/js/api.js",
   "/assets/js/ui.js", "/assets/js/qr.js", "/assets/js/create-page.js", "/assets/js/read-page.js",
-  "/assets/js/toggle.js", "/assets/js/pwa.js", "/assets/js/support.js",
+  "/assets/js/toggle.js", "/assets/js/pwa.js", "/assets/js/support.js", "/assets/js/menu.js", "/assets/js/files.js", "/assets/js/highlight.js", "/assets/js/download.js",
+  "/assets/fonts/inter-400-latin.woff", "/assets/fonts/inter-500-latin.woff", "/assets/fonts/inter-600-latin.woff", "/assets/fonts/inter-700-latin.woff", "/assets/fonts/jetbrains-mono-400-latin.woff",
   "/assets/img/icon-192.png", "/assets/img/icon-512.png", "/assets/brand/mark-dark.svg", "/assets/brand/mark-light.svg", "/favicon.svg", "/site.webmanifest",
 ];
 const NEVER_CACHE = [/^\/api\//, /^\/read(-[a-z]+)?(\.html)?$/];

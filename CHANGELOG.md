@@ -1,8 +1,31 @@
 # Changelog
 
-## Unreleased
+## 3.0.0 — 2026-12-10
+### Breaking
+- **Payload format v3.** Notes created before this deploy will not open (they are short-lived by design; at most 7 days). The new format keeps the paste language and file metadata *inside* the ciphertext. Servers older than 3.0.0 reject v3 notes.
+
+### Added
+- **Encrypted file attachments** (EncryptNote and Private Pastebin): one file up to 3 MB, encrypted in the browser with the same key as the message. File name, type and exact size are encrypted too and the size is padded to 4 KiB buckets. Download is always `application/octet-stream`, file names are sanitised (path tricks, Windows reserved names, right-to-left-override spoofing), and a malware caution is shown. Burns with the note; its own stricter rate limit (`RATE_LIMIT_ATTACH_PER_HOUR`, default 10).
+- **Syntax highlighting for pastes**: 16 languages plus auto-detect, line numbers, light/dark colours (≥ 4.5:1 contrast). A small built-in highlighter: no library, nothing from a CDN. The chosen language is encrypted; copying gives the exact original text.
+- **Responsive slide-in mobile menu** (focus trap, Esc, overlay/link close, scroll lock, closes when resized to desktop).
+- **Shared header, footer and icon sprite** as partials (`src/partials`), stamped into every page by `scripts/sync-partials.mjs`; a test fails if any page drifts. The footer is now a responsive grid.
+- **New hero on every page**: title, tagline and description on the left, a page-specific HTML/CSS mockup on the right (compact variant on the read pages).
+- CLI: `--file`, `--lang`, `--out` for attachments and paste language.
+
+### Changed
+- **No third-party requests at all.** Inter and JetBrains Mono are self-hosted (WOFF, Latin + Latin-Extended split, so Hausa/Yoruba glyphs load only when needed); Font Awesome is replaced by an inline SVG sprite. The CSP is now `'self'`-only (`style-src`, `font-src` no longer list any host) and a test fails if any page, stylesheet or script references an external host.
+- Code is displayed without programming ligatures so secrets are shown verbatim.
+- Dates, FAQ and privacy text updated (attachments; no third-party fonts).
+
+### Fixed
+- `read-pastebin.html` never closed its `<header>` (the page body was nested inside it).
+- Self-host server capped request bodies at 500 KB (would have broken files above ~350 KB); it now uses the API's own cap and answers 413.
+- Mobile horizontal scroll on the create pages (grid track stretched by nowrap mockup content).
+- Font preload hints were missing from seven pages; asset paths are now root-absolute everywhere.
+- A flaky metadata test (random base64 occasionally contained "pdf").
 ### Fixed
 - Netlify build failed at the secrets scan because the value of `MONGODB_DB` (`encryptsecret`) matches the project name used throughout the repo. `netlify.toml` now omits only that key from scanning; real secrets stay scanned. Added tests that guard this and block committed database credentials.
+
 
 ## 2.1.0 — 2026-12-08
 ### Changed

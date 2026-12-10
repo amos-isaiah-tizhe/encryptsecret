@@ -19,7 +19,7 @@ export function createMemoryStore({ clock = () => new Date() } = {}) {
     async peek(id, now = clock()) {
       const n = notes.get(id);
       if (!live(n, now)) return null;
-      const { payload, ...meta } = n; // never return ciphertext from peek
+      const { payload, attachment, ...meta } = n; // never return ciphertext (message or file) from peek
       return meta;
     },
 

@@ -31,18 +31,16 @@
   <!-- Favicon (inline SVG as data URI) -->
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preload" href="/assets/fonts/inter-400-latin.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-700-latin.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
   <link rel="stylesheet" href="/assets/css/page-support.css" />
 </head>
 
 <body>
+  <!-- partial:icons -->
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2M16 7l3 3M18.5 4.5l2.5 2.5"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol><symbol id="i-help-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-user-secret" viewBox="0 0 24 24"><path d="M5.5 7.5h13M8 7.5l1-4.5h6l1 4.5"/><circle cx="12" cy="11.8" r="2.8"/><path d="M5.5 21v-.8a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v.8"/></symbol><symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 2.5v19"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 18h.01"/></symbol><symbol id="i-link-off" viewBox="0 0 24 24"><path d="M18.84 12.25l1.72-1.71a5 5 0 0 0-7.07-7.07l-1.72 1.71M5.17 11.75l-1.71 1.71a5 5 0 0 0 7.07 7.07l1.71-1.71M8 2v3M2 8h3M16 19v3M19 16h3"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 14l4-4M3.34 19a10 10 0 1 1 17.32 0"/></symbol><symbol id="i-file-code" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M10 13l-2 2 2 2M14 13l2 2-2 2"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol><symbol id="i-x-twitter" viewBox="0 0 24 24"><path d="M4 3.5l16 17M20 3.5L13.2 11M10.8 13L4 20.5" stroke-width="2.4"/></symbol><symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5h.01M12 17v-6M12 13.5a2.5 2.5 0 0 1 5 0V17"/></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9.2 9.2c0 3 2.6 5.6 5.6 5.6l1-1.4-1.9-1-.8.7a4 4 0 0 1-1.8-1.8l.7-.8-1-1.9z" stroke-width="1.4"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol><symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol><symbol id="i-windows" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M3 5.4l7.6-1.1v7.2H3zM12.4 4.1L21 3v8.5h-8.6zM3 12.5h7.6v7.2L3 18.6zM12.4 12.5H21V21l-8.6-1.2z"/></g></symbol><symbol id="i-android" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M5.5 10a6.5 6.5 0 0 1 13 0zM8.4 7.3a.9.9 0 1 0 1.8 0 .9.9 0 1 0-1.8 0zM13.8 7.3a.9.9 0 1 0 1.8 0 .9.9 0 1 0-1.8 0z"/><path d="M5.5 11.4h13v5.9a1.3 1.3 0 0 1-1.3 1.3H6.8a1.3 1.3 0 0 1-1.3-1.3z"/></g><path d="M8 4.4L6.8 2.4M16 4.4l1.2-2"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><path d="M4 17l6-6-6-6M12 19h8"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7"/></symbol><symbol id="i-paperclip" viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol></svg>
+    <!-- /partial:icons -->
 
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow" aria-hidden="true"></div>
@@ -50,63 +48,89 @@
   <div class="page-wrapper">
 
     <!-- HEADER -->
-    <header class="site-header">
-      <a href="index.html" class="logo">
+    <!-- partial:header -->
+    <header class="site-header" id="siteHeader">
+      <a href="index.html" class="logo" aria-label="EncryptSecret home">
         <span class="logo-icon">
-          <img class="logo-mark logo-mark--dark" src="/assets/brand/mark-dark.svg" alt="" width="46" height="46">
-          <img class="logo-mark logo-mark--light" src="/assets/brand/mark-light.svg" alt="" width="46" height="46">
+          <img class="logo-mark logo-mark--dark" src="/assets/brand/mark-dark.svg" alt="" width="40" height="40">
+          <img class="logo-mark logo-mark--light" src="/assets/brand/mark-light.svg" alt="" width="40" height="40">
         </span>
-        Encrypt<span class="logo-accent">Secret</span>
+        <span class="logo-text">Encrypt<span class="logo-accent">Secret</span></span>
       </a>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Primary">
         <a href="index.html" class="nav-link">EncryptNote</a>
         <a href="encryptpass.html" class="nav-link">EncryptPass</a>
         <a href="pastebin.html" class="nav-link">Private PasteBin</a>
         <a href="download.html" class="nav-link">Download</a>
         <a href="support.html" class="nav-link active" aria-current="page">Support</a>
       </nav>
-      <button class="theme-toggle" id="themeToggle">
-        <i id="themeIcon" class="fa-solid fa-moon"></i>
-        <span id="themeLabel">Dark</span>
-      </button>
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch colour theme">
+          <svg class="icon" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
     </header>
+    <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+    <aside class="drawer" id="mobileMenu" aria-label="Site menu" inert>
+      <div class="drawer-head">
+        <span class="drawer-title">Menu</span>
+        <button type="button" id="menuClose" class="menu-toggle menu-toggle--close" aria-label="Close menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <nav class="drawer-nav" aria-label="Mobile">
+        <a href="index.html" class="drawer-link"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>EncryptNote</span></a>
+        <a href="encryptpass.html" class="drawer-link"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><span>EncryptPass</span></a>
+        <a href="pastebin.html" class="drawer-link"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Private PasteBin</span></a>
+        <a href="download.html" class="drawer-link"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Download</span></a>
+        <a href="support.html" class="drawer-link active" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-help-circle"/></svg><span>Support</span></a>
+      </nav>
+      <div class="drawer-foot">
+        <a class="btn-primary drawer-cta" href="download.html"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Get the app</a>
+        <a class="drawer-ext" href="https://github.com/amosisaiahtizhe/encryptsecret" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Open source on GitHub</a>
+      </div>
+    </aside>
+    <!-- /partial:header -->
 
     <!-- MAIN -->
     <main class="help-wrapper">
 
       <a href="index.html" class="back-link">
-        <i class="fa-solid fa-arrow-left"></i> Back to EncryptSecret
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> Back to EncryptSecret
       </a>
 
-      <!-- HERO -->
-      <div class="help-hero">
-        <div class="hero-badge">
-          <i class="fa-solid fa-circle-question"></i>
-          Help &amp; Support
-        </div>
-        <h1>How can we <span>help you?</span></h1>
-        <p>Find answers to common questions, learn how EncryptSecret works, or reach out directly if something isn't
-          right.</p>
+      <section class="hero">
+      <div class="hero-copy">
+        <div class="hero-badge"><svg class="icon" aria-hidden="true"><use href="#i-help-circle"/></svg> Help &amp; Support</div>
+        <h1 class="hero-title">How can we <span class="hero-highlight">help you?</span></h1>
+        <p class="hero-tagline">Answers about security, links and apps.</p>
+        <p class="hero-desc">Find answers to common questions, learn how EncryptSecret works, or reach out directly if something isn’t right.</p>
       </div>
+      <div class="hero-visual" aria-hidden="true"><div class="mock"><div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="mock-title">Help centre</span></div><div class="mock-body"><div class="mock-search"><svg class="icon" aria-hidden="true"><use href="#i-help-circle"/></svg><span class="ln"></span></div><div class="mock-faq mock-faq--open"><div class="mock-faq-q"><span>Can you read my note?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></div><div class="mock-faq-a"><span class="ln w90"></span><span class="ln w60"></span></div></div><div class="mock-faq"><div class="mock-faq-q"><span>What happens after it is opened?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></div></div><div class="mock-faq"><div class="mock-faq-q"><span>Is there an app for my phone?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></div></div></div></div><div class="mock-toast mock-toast--ok"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> We read every message</div></div>
+    </section>
 
       <!-- QUICK LINKS -->
       <div class="quick-links">
         <a class="quick-card" href="#how-to-use">
-          <div class="qc-icon qc-icon--green"><i class="fa-solid fa-book-open"></i></div>
+          <div class="qc-icon qc-icon--green"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg></div>
           <div>
             <div class="qc-title">How to use EncryptSecret</div>
             <div class="qc-sub">Step-by-step guide</div>
           </div>
         </a>
         <a class="quick-card" href="#faq">
-          <div class="qc-icon qc-icon--blue"><i class="fa-solid fa-circle-question"></i></div>
+          <div class="qc-icon qc-icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-help-circle"/></svg></div>
           <div>
             <div class="qc-title">Common questions</div>
             <div class="qc-sub">FAQ &amp; troubleshooting</div>
           </div>
         </a>
         <a class="quick-card" href="#contact">
-          <div class="qc-icon qc-icon--amber"><i class="fa-solid fa-paper-plane"></i></div>
+          <div class="qc-icon qc-icon--amber"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></div>
           <div>
             <div class="qc-title">Contact Developer</div>
             <div class="qc-sub">Report a bug or say hi</div>
@@ -116,7 +140,7 @@
 
       <!-- NOTICE -->
       <div class="notice-box">
-        <i class="fa-solid fa-triangle-exclamation"></i>
+        <svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg>
         <p>
           <strong>EncryptSecret cannot recover deleted notes.</strong>
           Once a note is read or its expiry time passes, it is permanently deleted from the database, by design. There
@@ -127,7 +151,7 @@
       <!-- ── HOW TO USE ── -->
       <div class="help-section" id="how-to-use">
         <div class="help-section-title">
-          <i class="fa-solid fa-book-open"></i>
+          <svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>
           How to use EncryptSecret
         </div>
         <div class="guide-steps">
@@ -183,7 +207,7 @@
       <!-- ── FAQ ── -->
       <div class="help-section" id="faq">
         <div class="help-section-title">
-          <i class="fa-solid fa-circle-question"></i>
+          <svg class="icon" aria-hidden="true"><use href="#i-help-circle"/></svg>
           Frequently asked questions
         </div>
         <div class="faq-list">
@@ -191,10 +215,10 @@
           <div class="faq-item">
             <button class="faq-trigger" aria-expanded="false">
               <div class="faq-q">
-                <i class="fa-solid fa-shield-halved"></i>
+                <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
                 <span>Is EncryptSecret actually secure?</span>
               </div>
-              <i class="fa-solid fa-chevron-down faq-chevron"></i>
+              <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
             </button>
             <div class="faq-body">
               <div class="faq-answer">
@@ -205,14 +229,42 @@
               </div>
             </div>
           </div>
+        <div class="faq-item">
+          <button class="faq-trigger" aria-expanded="false">
+            <div class="faq-q">
+              <svg class="icon" aria-hidden="true"><use href="#i-paperclip"/></svg>
+              <span>Can I send a file?</span>
+            </div>
+            <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="faq-body">
+            <div class="faq-answer">
+              Yes. EncryptNote and the Private Pastebin let you attach <strong>one file up to 3&nbsp;MB</strong>. It is encrypted in your browser together with your message, and its name and type are encrypted too. It is deleted with the note. EncryptPass is for short secrets and has no attachments. We can&rsquo;t scan files for malware, so only open attachments from people you trust.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-trigger" aria-expanded="false">
+            <div class="faq-q">
+              <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+              <span>How does syntax highlighting work for pastes?</span>
+            </div>
+            <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="faq-body">
+            <div class="faq-answer">
+              Choose a language (or leave it on <em>Auto-detect</em>) when you create a paste. The choice is stored inside the encrypted data, so the server never learns it, and the colouring is done in the recipient&rsquo;s browser with a small built-in highlighter. Nothing is loaded from other websites, and copying a paste always gives you the exact original text, never line numbers.
+            </div>
+          </div>
+        </div>
 
           <div class="faq-item">
             <button class="faq-trigger" aria-expanded="false">
               <div class="faq-q">
-                <i class="fa-solid fa-eye-slash"></i>
+                <svg class="icon" aria-hidden="true"><use href="#i-eye-off"/></svg>
                 <span>Can EncryptSecret read my messages?</span>
               </div>
-              <i class="fa-solid fa-chevron-down faq-chevron"></i>
+              <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
             </button>
             <div class="faq-body">
               <div class="faq-answer">
@@ -225,10 +277,10 @@
           <div class="faq-item">
             <button class="faq-trigger" aria-expanded="false">
               <div class="faq-q">
-                <i class="fa-solid fa-fire"></i>
+                <svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg>
                 <span>What does "burn after reading" mean?</span>
               </div>
-              <i class="fa-solid fa-chevron-down faq-chevron"></i>
+              <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
             </button>
             <div class="faq-body">
               <div class="faq-answer">
@@ -242,10 +294,10 @@
           <div class="faq-item">
             <button class="faq-trigger" aria-expanded="false">
               <div class="faq-q">
-                <i class="fa-solid fa-link-slash"></i>
+                <svg class="icon" aria-hidden="true"><use href="#i-link-off"/></svg>
                 <span>My link says "note not found", what happened?</span>
               </div>
-              <i class="fa-solid fa-chevron-down faq-chevron"></i>
+              <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
             </button>
             <div class="faq-body">
               <div class="faq-answer">
@@ -262,10 +314,10 @@
           <div class="faq-item">
             <button class="faq-trigger" aria-expanded="false">
               <div class="faq-q">
-                <i class="fa-solid fa-lock"></i>
+                <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
                 <span>I forgot the password to open the note</span>
               </div>
-              <i class="fa-solid fa-chevron-down faq-chevron"></i>
+              <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
             </button>
             <div class="faq-body">
               <div class="faq-answer">
@@ -279,10 +331,10 @@
           <div class="faq-item">
             <button class="faq-trigger" aria-expanded="false">
               <div class="faq-q">
-                <i class="fa-solid fa-clock"></i>
+                <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
                 <span>How long does a note last before it expires?</span>
               </div>
-              <i class="fa-solid fa-chevron-down faq-chevron"></i>
+              <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
             </button>
             <div class="faq-body">
               <div class="faq-answer">
@@ -296,10 +348,10 @@
           <div class="faq-item">
             <button class="faq-trigger" aria-expanded="false">
               <div class="faq-q">
-                <i class="fa-solid fa-gauge-high"></i>
+                <svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg>
                 <span>Why is there a limit on creating notes?</span>
               </div>
-              <i class="fa-solid fa-chevron-down faq-chevron"></i>
+              <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
             </button>
             <div class="faq-body">
               <div class="faq-answer">
@@ -313,10 +365,10 @@
           <div class="faq-item">
             <button class="faq-trigger" aria-expanded="false">
               <div class="faq-q">
-                <i class="fa-solid fa-mobile-screen"></i>
+                <svg class="icon" aria-hidden="true"><use href="#i-smartphone"/></svg>
                 <span>Does it work on mobile?</span>
               </div>
-              <i class="fa-solid fa-chevron-down faq-chevron"></i>
+              <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
             </button>
             <div class="faq-body">
               <div class="faq-answer">
@@ -329,10 +381,10 @@
           <div class="faq-item">
             <button class="faq-trigger" aria-expanded="false">
               <div class="faq-q">
-                <i class="fa-solid fa-globe"></i>
+                <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
                 <span>Does EncryptSecret store my IP address?</span>
               </div>
-              <i class="fa-solid fa-chevron-down faq-chevron"></i>
+              <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
             </button>
             <div class="faq-body">
               <div class="faq-answer">
@@ -347,13 +399,13 @@
       <!-- ── CONTACT ── -->
       <div class="help-section" id="contact">
         <div class="help-section-title">
-          <i class="fa-solid fa-paper-plane"></i>
+          <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
           Contact &amp; report a bug
         </div>
         <div class="contact-grid">
 
           <a href="mailto:amosisaiahtizhe@gmail.com" class="contact-card">
-            <div class="contact-icon ci--green"><i class="fa-solid fa-envelope"></i></div>
+            <div class="contact-icon ci--green"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></div>
             <div>
               <div class="cc-title">Email Isaiah</div>
               <div class="cc-desc">Best for bug reports and detailed questions</div>
@@ -362,7 +414,7 @@
           </a>
 
           <a href="https://github.com/amosisaiahtizhe" target="_blank" class="contact-card">
-            <div class="contact-icon ci--purple"><i class="fa-brands fa-github"></i></div>
+            <div class="contact-icon ci--purple"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></div>
             <div>
               <div class="cc-title">GitHub</div>
               <div class="cc-desc">Open an issue for bugs or feature requests</div>
@@ -371,7 +423,7 @@
           </a>
 
           <a href="https://instagram.com/amosisaiahtizhe" target="_blank" class="contact-card">
-            <div class="contact-icon ci--amber"><i class="fa-brands fa-instagram"></i></div>
+            <div class="contact-icon ci--amber"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></div>
             <div>
               <div class="cc-title">Instagram</div>
               <div class="cc-desc">DM for general feedback or just to say hi</div>
@@ -380,7 +432,7 @@
           </a>
 
           <a href="https://wa.me/2348137631164" target="_blank" class="contact-card">
-            <div class="contact-icon ci--green"><i class="fa-brands fa-whatsapp"></i></div>
+            <div class="contact-icon ci--green"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></div>
             <div>
               <div class="cc-title">WhatsApp</div>
               <div class="cc-desc">Quick questions, fast replies</div>
@@ -389,7 +441,7 @@
           </a>
 
           <a href="https://linkedin.com/in/amosisaiahtizhe" target="_blank" class="contact-card">
-            <div class="contact-icon ci--blue"><i class="fa-brands fa-linkedin"></i></div>
+            <div class="contact-icon ci--blue"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></div>
             <div>
               <div class="cc-title">LinkedIn</div>
               <div class="cc-desc">Connect professionally or send a message</div>
@@ -398,7 +450,7 @@
           </a>
 
           <a href="https://x.com/isaiahamostizhe" target="_blank" class="contact-card">
-            <div class="contact-icon ci--purple"><i class="fa-brands fa-x-twitter"></i></div>
+            <div class="contact-icon ci--purple"><svg class="icon" aria-hidden="true"><use href="#i-x-twitter"/></svg></div>
             <div>
               <div class="cc-title">Twitter / X</div>
               <div class="cc-desc">DM or mention for general feedback</div>
@@ -412,17 +464,56 @@
     </main>
 
     <!-- FOOTER -->
+    <!-- partial:footer -->
     <footer class="site-footer">
-      <p>
-        &copy; <span id="year"></span> EncryptSecret &mdash;
-        End-to-End Secret. <br>
-        <a href="index.html" class="footer-link">EncryptNote</a> •
-        <a href="encryptpass.html" class="footer-link">EncryptPass</a> •
-        <a href="pastebin.html" class="footer-link">Private Pastebin</a>
-      </p>
-      <p> Developed by | <a href="https://founder.onexportalhq.com/" target="_blank" class="author-link">Amos
-          Isaiah Tizhe — OneXportal</a></p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo" aria-label="EncryptSecret home">
+            <span class="logo-icon logo-icon--sm">
+              <img class="logo-mark logo-mark--dark" src="/assets/brand/mark-dark.svg" alt="" width="30" height="30">
+              <img class="logo-mark logo-mark--light" src="/assets/brand/mark-light.svg" alt="" width="30" height="30">
+            </span>
+            <span class="logo-text">Encrypt<span class="logo-accent">Secret</span></span>
+          </a>
+          <p class="footer-tagline">End-to-end encrypted notes, passwords, files and pastes that vanish after reading.</p>
+          <ul class="footer-badges">
+            <li>AES-256-GCM</li>
+            <li>No accounts</li>
+            <li>Open source</li>
+          </ul>
+        </div>
+        <nav class="footer-col" aria-labelledby="fc-tools">
+          <h2 class="footer-heading" id="fc-tools">Tools</h2>
+          <ul>
+            <li><a href="index.html" class="footer-link">EncryptNote</a></li>
+            <li><a href="encryptpass.html" class="footer-link">EncryptPass</a></li>
+            <li><a href="pastebin.html" class="footer-link">Private Pastebin</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="fc-apps">
+          <h2 class="footer-heading" id="fc-apps">Get the app</h2>
+          <ul>
+            <li><a href="download.html" class="footer-link">Windows &amp; Android</a></li>
+            <li><a href="https://github.com/amosisaiahtizhe/encryptsecret/releases" class="footer-link" target="_blank" rel="noopener">All releases</a></li>
+            <li><a href="https://github.com/amosisaiahtizhe/encryptsecret#self-hosting" class="footer-link" target="_blank" rel="noopener">Self-hosting</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="fc-help">
+          <h2 class="footer-heading" id="fc-help">Help &amp; legal</h2>
+          <ul>
+            <li><a href="support.html" class="footer-link">FAQs &amp; support</a></li>
+            <li><a href="privacy.html" class="footer-link">Privacy</a></li>
+            <li><a href="terms.html" class="footer-link">Terms</a></li>
+            <li><a href="https://github.com/amosisaiahtizhe/encryptsecret/security/policy" class="footer-link" target="_blank" rel="noopener">Security policy</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> EncryptSecret &middot; MIT licensed &middot; <a href="https://github.com/amosisaiahtizhe/encryptsecret" class="footer-link" target="_blank" rel="noopener">Source code</a></p>
+        <p>Developed by <a href="https://founder.onexportalhq.com/" target="_blank" rel="noopener" class="author-link">Amos Isaiah Tizhe &mdash; OneXportal</a></p>
+      </div>
     </footer>
+    <!-- /partial:footer -->
 
   </div>
   <script type="module" src="/assets/js/support.js"></script>

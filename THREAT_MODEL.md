@@ -28,5 +28,14 @@ The plaintext of a secret, and (to a lesser degree) who sent it, to whom, and wh
 - **Metadata**: the host sees request timing and IPs in its own logs; note sizes are bucketed, not hidden.
 - Sender receipts reveal to the sender *that* and *when* a link was opened, nothing more.
 
+## Attachments
+- A file is encrypted in the browser with the **same key as the message**, as a separate AES-GCM blob (own IV; role bound as AAD so it can't be swapped with the message). Name, MIME type and exact size are inside the ciphertext and the plaintext is padded to 4 KiB buckets: the server learns only a coarse size.
+- It is stored in the same document as the note, so it **burns with it** (atomic consume, TTL).
+- **We cannot scan files** (we never see them). The recipient is warned; downloads are always `application/octet-stream` (never rendered or executed in our origin) and names are sanitised against path tricks, Windows reserved names and right-to-left-override spoofing. Opening a malicious file is the recipient's risk.
+- Files make abuse cheaper, so they have a stricter limit (`RATE_LIMIT_ATTACH_PER_HOUR`, default 10 per client) and a hard 3 MB cap.
+
+## Syntax highlighting
+The language is stored inside the ciphertext (the server never learns it). Highlighting runs in the recipient's browser with a small built-in lexer and builds DOM with `textContent` only, so pasted markup is shown, never interpreted. Input over 300,000 characters is not tokenised.
+
 ## Third-party requests
-Pages load Google Fonts and Font Awesome CSS (no JavaScript). These see your IP. Self-host or vendor them if that matters (see CONTRIBUTING.md).
+None. Fonts (Inter, JetBrains Mono) and icons are served from the same origin, the CSP allows only `'self'`, and a test fails if any page or stylesheet references an external host. (The host, Netlify, still sees connection metadata in its own logs.)

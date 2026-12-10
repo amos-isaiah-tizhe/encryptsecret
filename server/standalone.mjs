@@ -7,7 +7,7 @@ import { readFile, stat } from "node:fs/promises";
 import { randomBytes } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { handleRequest } from "./lib/handler.mjs";
+import { handleRequest, MAX_BODY_BYTES } from "./lib/handler.mjs";
 import { createMemoryStore } from "./lib/memory-store.mjs";
 import { SECURITY_HEADERS, READ_PAGES } from "./lib/security-headers.mjs";
 
@@ -36,10 +36,20 @@ if (env.MONGODB_URI) {
 const clientIp = (req) =>
   env.TRUST_PROXY === "1" ? (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || req.socket.remoteAddress : req.socket.remoteAddress;
 
-async function readBody(req, limit = 500_000) {
-  const chunks = []; let size = 0;
-  for await (const c of req) { size += c.length; if (size > limit) return Buffer.alloc(limit + 1); chunks.push(c); }
-  return Buffer.concat(chunks);
+// Returns null when the body exceeds the API's own cap (same constant the handler enforces) → we answer 413.
+// Over the cap we stop *storing* but keep draining (up to a hard ceiling), so the client reliably receives the 413
+// instead of a connection reset; beyond the ceiling we drop the connection.
+const DRAIN_CEILING = 64 * 1024 * 1024;
+async function readBody(req, limit = MAX_BODY_BYTES) {
+  const chunks = []; let size = 0, over = false;
+  for await (const c of req) {
+    size += c.length;
+    if (size > DRAIN_CEILING) { req.destroy(); return null; }
+    if (over) continue;
+    if (size > limit) { over = true; chunks.length = 0; continue; }
+    chunks.push(c);
+  }
+  return over ? null : Buffer.concat(chunks);
 }
 
 async function serveStatic(urlPath, res, method) {
@@ -61,8 +71,13 @@ http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
     if (url.pathname.startsWith("/api/")) {
       const hasBody = !["GET", "HEAD"].includes(req.method);
+      const body = hasBody ? await readBody(req) : undefined;
+      if (body === null) {
+        res.writeHead(413, { "Content-Type": "application/json", "Cache-Control": "no-store", Connection: "close" });
+        return res.end(JSON.stringify({ error: "too_large", message: "Request too large" }));
+      }
       const r = await handleRequest(
-        new Request(url, { method: req.method, headers: req.headers, body: hasBody ? await readBody(req) : undefined }),
+        new Request(url, { method: req.method, headers: req.headers, body }),
         { store, ip: clientIp(req), env });
       res.writeHead(r.status, Object.fromEntries(r.headers));
       return res.end(Buffer.from(await r.arrayBuffer()));

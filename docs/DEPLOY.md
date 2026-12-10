@@ -30,6 +30,9 @@ If you change `SITE_URL`/domain, update `web/assets/js/config.js` (`SITE_URL`) a
 ### If the build fails with "Secrets scanning found secrets"
 Netlify fails a build when the *value* of any environment variable appears in your repo. `MONGODB_DB=encryptsecret` always matches (it is also the project name), so `netlify.toml` sets `SECRETS_SCAN_OMIT_KEYS = "MONGODB_DB"`. That is safe: it is a database name, not a secret. If the scan ever reports `MONGODB_URI` or `IP_HASH_SECRET`, that is real: a secret was committed. Rotate it immediately (new Atlas password, new `openssl rand -hex 32`) and remove it from git history.
 
+### Attachments and Netlify limits
+Netlify caps a synchronous function request at about 6 MB. The 3 MB file limit (≈ 4.2 MB once encrypted and base64-encoded) is chosen to stay safely under it, so don't raise `MAX_ATTACHMENT_BYTES` in `web/assets/js/constants.js` on Netlify. Self-hosting has no such cap, but Atlas M0 has 512 MB of storage: attachments live in MongoDB and are deleted by the TTL index when the note expires. `RATE_LIMIT_ATTACH_PER_HOUR` (default 10) bounds how fast anyone can fill it.
+
 ## 3. Cutting over from Supabase
 Old notes use a different format and aren't migrated. Stop sharing new Supabase links, wait for existing ones to expire (≤ 8 days) or accept they will fail, deploy this version, then **delete the Supabase project** (or rotate its keys) so the old public anon key stops being a target.
 

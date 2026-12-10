@@ -46,11 +46,11 @@ export async function createMongoStore({ uri, dbName = "encryptsecret" }) {
       }
     },
 
-    // Metadata only — the ciphertext is never returned by peek.
+    // Metadata only — neither the message ciphertext nor the (up to ~4 MB) attachment is read or returned by peek.
     async peek(id, now = new Date()) {
       return notes.findOne(
         { _id: id, expiresAt: { $gt: now }, ...NOT_EXHAUSTED },
-        { projection: { payload: 0 } },
+        { projection: { payload: 0, attachment: 0 } }, // metadata only: never load the ciphertext or the file
       );
     },
 

@@ -1,0 +1,37 @@
+<header class="site-header" id="siteHeader">
+      <a href="index.html" class="logo" aria-label="EncryptSecret home">
+        <span class="logo-icon">
+          <img class="logo-mark logo-mark--dark" src="/assets/brand/mark-dark.svg" alt="" width="40" height="40">
+          <img class="logo-mark logo-mark--light" src="/assets/brand/mark-light.svg" alt="" width="40" height="40">
+        </span>
+        <span class="logo-text">Encrypt<span class="logo-accent">Secret</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+{{NAV}}
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch colour theme">
+          <svg class="icon" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+    <aside class="drawer" id="mobileMenu" aria-label="Site menu" inert>
+      <div class="drawer-head">
+        <span class="drawer-title">Menu</span>
+        <button type="button" id="menuClose" class="menu-toggle menu-toggle--close" aria-label="Close menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <nav class="drawer-nav" aria-label="Mobile">
+{{DRAWER_NAV}}
+      </nav>
+      <div class="drawer-foot">
+        <a class="btn-primary drawer-cta" href="download.html"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Get the app</a>
+        <a class="drawer-ext" href="https://github.com/amosisaiahtizhe/encryptsecret" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Open source on GitHub</a>
+      </div>
+    </aside>

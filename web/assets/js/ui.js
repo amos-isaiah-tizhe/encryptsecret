@@ -8,6 +8,15 @@ export function el(tag, attrs = {}, ...children) {
   return node;
 }
 
+/** Builds an <svg> that references a symbol of the inline icon sprite (see src/partials/icons.html). */
+export function icon(name, cls = "") {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg"), use = document.createElementNS(NS, "use");
+  svg.setAttribute("class", ("icon " + cls).trim()); svg.setAttribute("aria-hidden", "true");
+  use.setAttribute("href", `#i-${name}`); svg.append(use);
+  return svg;
+}
+
 const EYE = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
 const EYE_OFF = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
 

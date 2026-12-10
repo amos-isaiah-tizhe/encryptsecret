@@ -2,6 +2,9 @@
 import test, { before, after } from "node:test";
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
+import { mkdtempSync, writeFileSync, readFileSync, readdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 
 const PORT = 18000 + Math.floor(Math.random() * 1000);
 const URL_ = `http://127.0.0.1:${PORT}`;
@@ -46,4 +49,46 @@ test("input validation: bad expiry, short password, empty input", () => {
   assert.equal(cli(["send", "x", "--expires", "5"]).status, 1);
   assert.equal(cli(["send", "x", "--password", "short"]).status, 1);
   assert.equal(cli(["send"], "   ").status, 1);
+});
+
+test("send --file → read --out round-trips a binary attachment; never overwrites; sanitises the name", () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "es-cli-")), src = path.join(dir, "report.bin");
+  const bytes = Buffer.from(Array.from({ length: 70_000 }, (_, i) => (i * 7) & 255)); writeFileSync(src, bytes);
+  const send = cli(["send", "--file", src, "see attached"]);
+  assert.equal(send.status, 0, send.stderr);
+  const out = path.join(dir, "out");
+  const read = cli(["read", send.stdout.trim(), "--out", out]);
+  assert.equal(read.status, 0, read.stderr); assert.equal(read.stdout, "see attached\n");
+  assert.deepEqual(readFileSync(path.join(out, "report.bin")), bytes);
+  const again = cli(["send", "--file", src]).stdout.trim();                       // file only, no text
+  const r2 = cli(["read", again, "--out", out]); assert.equal(r2.status, 0, r2.stderr);
+  assert.deepEqual(readdirSync(out).sort(), ["report (1).bin", "report.bin"]);   // second copy did not clobber the first
+});
+
+test("send --file validation: password type, empty file, too large, unreadable", () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "es-cli-")), empty = path.join(dir, "e"), big = path.join(dir, "b");
+  writeFileSync(empty, ""); writeFileSync(big, Buffer.alloc(3 * 1024 * 1024 + 1));
+  assert.equal(cli(["send", "--type", "password", "--file", empty, "x"]).status, 1);
+  assert.equal(cli(["send", "--file", empty]).status, 1);
+  assert.match(cli(["send", "--file", big]).stderr, /limit/);
+  assert.equal(cli(["send", "--file", path.join(dir, "nope")]).status, 1);
+});
+
+test("paste language is auto-detected / settable, and unknown languages are refused", () => {
+  assert.equal(cli(["send", "--type", "paste", "--lang", "cobol", "x"]).status, 1);
+  const link = cli(["send", "--type", "paste", "--lang", "python", "print(1)"]).stdout.trim();
+  assert.equal(cli(["read", link]).stdout, "print(1)\n");
+});
+
+test("a maximum-size (3 MiB) attachment goes through the real server end to end (regression: 500 KB body cap)", () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "es-cli-")), src = path.join(dir, "max.bin");
+  const bytes = Buffer.from(Array.from({ length: 3 * 1024 * 1024 }, (_, i) => (i * 13 + 5) & 255)); writeFileSync(src, bytes);
+  const send = cli(["send", "--file", src]); assert.equal(send.status, 0, send.stderr);
+  const out = path.join(dir, "out"), read = cli(["read", send.stdout.trim(), "--out", out]); assert.equal(read.status, 0, read.stderr);
+  assert.deepEqual(readFileSync(path.join(out, "max.bin")), bytes);
+});
+
+test("a request beyond the API cap is answered with 413 by the server itself", async () => {
+  const r = await fetch(`${URL_}/api/notes`, { method: "POST", headers: { "content-type": "application/json" }, body: "x".repeat(5_300_000) });
+  assert.equal(r.status, 413); assert.equal((await r.json()).error, "too_large");
 });

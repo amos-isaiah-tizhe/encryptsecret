@@ -50,7 +50,7 @@ with sync_playwright() as p:
 
     # 3. multi-view paste (2 views), 2h expiry now valid
     _, mlink = create("/pastebin.html", "def f():\n    return 1\n", expiry="2", views="2")
-    r1=read(mlink); check("paste view 1 ok + indentation preserved", r1.inner_text("#messageBox")=="def f():\n    return 1\n")
+    r1=read(mlink); check("paste view 1 ok + indentation preserved", r1.locator(".code-line").all_inner_texts()==["def f():","    return 1",""])
     check("shows views left", "1 view" in r1.inner_text("#viewCountInfo") if r1.query_selector("#viewCountInfo") else True)
     r2=read(mlink); check("paste view 2 ok", r2.is_visible("#stateRevealed"))
     r3=read(mlink); check("paste view 3 → burned", r3.is_visible("#stateBurned"))

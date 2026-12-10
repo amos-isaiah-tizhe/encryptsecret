@@ -58,8 +58,8 @@ test("every page with a header has the same 5-link nav, with the right page mark
     "pastebin.html": "pastebin.html", "read-pastebin.html": "pastebin.html", "support.html": "support.html", "download.html": "download.html" };
   for (const f of pages) {
     const html = readFileSync(path.join(WEB, f), "utf8");
-    const nav = html.match(/<nav class="site-nav">([\s\S]*?)<\/nav>/);
-    if (!nav) continue;
+    const nav = html.match(/<nav class="site-nav"[^>]*>([\s\S]*?)<\/nav>/);
+    if (!nav) { assert.ok(["404.html"].includes(f), `${f} has no primary nav`); continue; }
     const links = [...nav[1].matchAll(/<a href="([^"]+)" class="nav-link( active)?"/g)].map((m) => [m[1], Boolean(m[2])]);
     assert.deepEqual(links.map((l) => l[0]), ["index.html", "encryptpass.html", "pastebin.html", "download.html", "support.html"], f);
     assert.deepEqual(links.filter((l) => l[1]).map((l) => l[0]), expectActive[f] ? [expectActive[f]] : [], f);

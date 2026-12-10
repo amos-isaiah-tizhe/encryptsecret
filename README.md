@@ -6,7 +6,7 @@
 </picture>
 
 **End-to-end encrypted secrets that vanish after reading.**
-Notes · passwords · private pastes — in the browser, on Windows, on Android, or from the command line.
+Notes · files · passwords · syntax-highlighted pastes — in the browser, on Windows, on Android, or from the command line.
 
 [![Release](https://img.shields.io/github/v/release/amosisaiahtizhe/encryptsecret?display_name=tag)](https://github.com/amosisaiahtizhe/encryptsecret/releases/latest)
 [![CI](https://github.com/amosisaiahtizhe/encryptsecret/actions/workflows/ci.yml/badge.svg)](https://github.com/amosisaiahtizhe/encryptsecret/actions/workflows/ci.yml)
@@ -31,10 +31,10 @@ Read [THREAT_MODEL.md](THREAT_MODEL.md) for exactly what is and isn't protected.
 
 | | |
 |---|---|
-| **Tools** | EncryptNote (text), EncryptPass (passwords, with a built-in generator), Private Pastebin (up to 20,000 chars) |
+| **Tools** | EncryptNote (text **+ one encrypted file, up to 3 MB**), EncryptPass (passwords, built-in generator), Private Pastebin (up to 20,000 chars, **syntax highlighting for 16 languages**) |
 | **Control** | Expiry 1 h–7 days · view limit 1–10 · optional lock password · sender "opened?" receipt · QR code for the link |
-| **Hardening** | Atomic burn-after-read · server-side rate limits · no IP stored · strict CSP (no inline script/style) · padded ciphertext · auto-hide + clipboard clear · screenshot blocking in the apps |
-| **Everywhere** | Website/PWA · Windows installer · Android APK · `encryptsecret` CLI · self-host with Docker |
+| **Hardening** | Atomic burn-after-read · server-side rate limits · no IP stored · **no third-party requests** (self-hosted fonts and icons) · strict CSP (no inline script/style) · padded ciphertext · file/paste metadata encrypted · auto-hide + clipboard clear · screenshot blocking in the apps |
+| **Everywhere** | Responsive website/PWA (mobile slide-in menu) · Windows installer · Android APK · `encryptsecret` CLI · self-host with Docker |
 
 ## Architecture
 
@@ -48,7 +48,8 @@ Browser / Electron / Capacitor ──► /api/*  (Netlify Function or self-host 
 Browsers never talk to the database. (MongoDB's Atlas Data API reached end-of-life on 30 Sept 2025, so a server function is the supported route anyway.)
 
 ```
-web/        static site + shared browser modules (crypto.js, qr.js, …)
+web/        static site + shared browser modules (crypto.js, highlight.js, qr.js, …)
+src/        shared page partials (header, drawer, footer, icon sprite) → stamped into web/*.html
 server/     API handler, Mongo + in-memory stores, self-host server
 netlify/    Netlify Function entry point
 desktop/    Electron app (Windows installer)      mobile/   Capacitor app (Android APK)
@@ -75,11 +76,17 @@ cp .env.example .env     # set IP_HASH_SECRET, MONGO_ROOT_PASSWORD, MONGO_PASSWO
 docker compose up -d     # put a TLS reverse proxy (Caddy/nginx) in front
 ```
 
+## Editing the site
+
+Pages are plain static HTML. The header, mobile drawer, footer and icon sprite are shared partials in `src/partials/`; after editing one run `node scripts/sync-partials.mjs` (a test fails if any page is out of sync). Page heroes live in `scripts/gen-heroes.py`; fonts are rebuilt with `scripts/build-fonts.py`; logo/icons with `scripts/build-brand.py`.
+
 ## CLI
 
 ```bash
 echo "db password" | node cli/encryptsecret.mjs send --expires 24 --server https://your-site
-node cli/encryptsecret.mjs read "https://…/read.html?id=…#key"
+node cli/encryptsecret.mjs send --file ./report.pdf "see attached"          # attach a file (≤ 3 MB)
+node cli/encryptsecret.mjs send --type paste --lang python < script.py       # highlighted paste
+node cli/encryptsecret.mjs read "https://…/read.html?id=…#key" --out ./inbox  # saves any attachment, never overwrites
 ```
 Links created by the CLI and the website are interchangeable (same crypto module).
 

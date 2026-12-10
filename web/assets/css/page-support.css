@@ -21,34 +21,6 @@
 }
 
 /* ── HERO ── */
-.help-hero {
-  margin-bottom: 2.5rem;
-}
-
-.help-hero h1 {
-  font-size: clamp(1.9rem, 5vw, 2.6rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
-  color: var(--text);
-  margin-bottom: 12px;
-  margin-top: 16px;
-}
-
-.help-hero h1 span {
-  background: linear-gradient(135deg, var(--accent) 0%, #a07cff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.help-hero p {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  line-height: 1.65;
-  max-width: 500px;
-}
-
 /* ── QUICK LINKS ── */
 .quick-links {
   display: grid;
@@ -140,7 +112,7 @@
   margin-bottom: 2rem;
 }
 
-.notice-box>i {
+.notice-box>.icon {
   color: var(--amber);
   font-size: 1rem;
   margin-top: 2px;
@@ -263,7 +235,7 @@
   flex: 1;
 }
 
-.faq-q i {
+.faq-q .icon {
   color: var(--accent);
   font-size: 0.85rem;
   width: 16px;

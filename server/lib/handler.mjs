@@ -8,8 +8,8 @@
 //   GET  /api/health
 import { randomBytes, createHmac, createHash, timingSafeEqual } from "node:crypto";
 import {
-  TYPES, EXPIRY_HOURS, MAX_VIEWS_OPTIONS, PAYLOAD_VERSION,
-  PBKDF2_MIN_ITER, PBKDF2_MAX_ITER, maxCipherBase64Length,
+  TYPES, EXPIRY_HOURS, MAX_VIEWS_OPTIONS, PAYLOAD_VERSION, ATTACHMENT_TYPES,
+  PBKDF2_MIN_ITER, PBKDF2_MAX_ITER, maxCipherBase64Length, maxAttachmentBase64Length,
 } from "../../web/assets/js/constants.js";
 import { ipKey } from "./ip.mjs";
 
@@ -17,7 +17,8 @@ const ID_RE   = /^[A-Za-z0-9_-]{22}$/;
 const B64_RE  = /^[A-Za-z0-9+/]+={0,2}$/;
 const IV_RE   = /^[A-Za-z0-9+/]{16}$/;
 const SALT_RE = /^[A-Za-z0-9+/]{22}==$/;
-const MAX_BODY_BYTES = 450_000; // > largest legal paste ciphertext (~107 KB) with generous headroom
+// largest legal request = biggest paste ciphertext + biggest attachment ciphertext + JSON overhead
+export const MAX_BODY_BYTES = maxCipherBase64Length("paste") + maxAttachmentBase64Length() + 16_384;
 const DEFAULT_ALLOWED = ["app://encryptsecret", "https://localhost", "capacitor://localhost"];
 
 const num = (v, d) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : d);
@@ -29,6 +30,8 @@ export function limitsFromEnv(env = {}) {
       { name: "chour", windowMs: 3_600_000, max: num(env.RATE_LIMIT_CREATE_PER_HOUR, 40) },
     ],
     read: [{ name: "rmin", windowMs: 60_000, max: num(env.RATE_LIMIT_READ_PER_MIN, 60) }],
+    // files are heavy (up to ~4 MB each), so they get their own, stricter allowance on top of the create limits
+    attach: [{ name: "ahour", windowMs: 3_600_000, max: num(env.RATE_LIMIT_ATTACH_PER_HOUR, 10) }],
   };
 }
 
@@ -78,7 +81,7 @@ const onlyKeys = (o, keys) => Object.keys(o).every((k) => keys.includes(k));
 const bad = (msg) => new HttpError(400, "invalid_request", msg);
 
 export function validateCreate(body) {
-  if (!isPlainObject(body) || !onlyKeys(body, ["type", "expiryHours", "maxViews", "hasPassword", "payload"])) throw bad("Unexpected fields");
+  if (!isPlainObject(body) || !onlyKeys(body, ["type", "expiryHours", "maxViews", "hasPassword", "payload", "attachment"])) throw bad("Unexpected fields");
   const { type, expiryHours, hasPassword, payload } = body;
   const maxViews = body.maxViews ?? 1;
   if (!Object.hasOwn(TYPES, type)) throw bad("Invalid type");
@@ -100,7 +103,18 @@ export function validateCreate(body) {
   }
   const clean = { v: PAYLOAD_VERSION, kdf, iv, cipher };
   if (hasPassword) { clean.salt = salt; clean.iter = iter; }
-  return { type, expiryHours, maxViews, hasPassword, payload: clean };
+
+  let attachment;
+  if (body.attachment !== undefined) {
+    if (!ATTACHMENT_TYPES.includes(type)) throw bad("Attachments are not allowed for this type");
+    const a = body.attachment;
+    if (!isPlainObject(a) || !onlyKeys(a, ["v", "iv", "cipher"]) || a.v !== PAYLOAD_VERSION) throw bad("Invalid attachment");
+    if (typeof a.iv !== "string" || !IV_RE.test(a.iv)) throw bad("Invalid attachment IV");
+    if (typeof a.cipher !== "string" || a.cipher.length < 32 || a.cipher.length > maxAttachmentBase64Length()
+        || a.cipher.length % 4 !== 0 || !B64_RE.test(a.cipher)) throw bad("Invalid attachment");
+    attachment = { v: a.v, iv: a.iv, cipher: a.cipher };
+  }
+  return { type, expiryHours, maxViews, hasPassword, payload: clean, attachment };
 }
 
 const sha256hex = (s) => createHash("sha256").update(s).digest("hex");
@@ -150,11 +164,13 @@ export async function handleRequest(req, { store, ip, env = {}, now = () => new 
     if (!id && req.method === "POST") {
       await enforceLimits(store, limits.create, key, t);
       const v = validateCreate(await readJson(req));
+      if (v.attachment) await enforceLimits(store, limits.attach, key, t);
       const noteId = randomBytes(16).toString("base64url");
       const statusToken = randomBytes(24).toString("base64url");
       const expiresAt = new Date(t.getTime() + v.expiryHours * 3_600_000);
       await store.createNote(
-        { _id: noteId, type: v.type, hasPassword: v.hasPassword, payload: v.payload, maxViews: v.maxViews, createdAt: t, expiresAt },
+        { _id: noteId, type: v.type, hasPassword: v.hasPassword, payload: v.payload, maxViews: v.maxViews, createdAt: t, expiresAt,
+          ...(v.attachment ? { attachment: v.attachment, attachmentBytes: Math.floor((v.attachment.cipher.length * 3) / 4) } : {}) },
         { _id: noteId, tokenHash: sha256hex(statusToken), maxViews: v.maxViews, noteExpiresAt: expiresAt, purgeAt: new Date(expiresAt.getTime() + 86_400_000) },
       );
       return respond(201, { id: noteId, statusToken, expiresAt: expiresAt.toISOString() }, cors);
@@ -168,14 +184,16 @@ export async function handleRequest(req, { store, ip, env = {}, now = () => new 
     if (!action && req.method === "GET") {
       const n = await store.peek(id, t);
       if (!n) throw new HttpError(404, "not_found", "Note not found");
-      return respond(200, { type: n.type, hasPassword: n.hasPassword, expiresAt: n.expiresAt.toISOString(), viewsLeft: n.maxViews - n.views }, cors);
+      return respond(200, { type: n.type, hasPassword: n.hasPassword, expiresAt: n.expiresAt.toISOString(), viewsLeft: n.maxViews - n.views,
+        hasAttachment: Boolean(n.attachmentBytes), attachmentBytes: n.attachmentBytes ?? 0 }, cors);
     }
 
     // ── CONSUME (POST only, so link-preview bots and prefetchers can't burn notes)
     if (action === "consume" && req.method === "POST") {
       const n = await store.consume(id, t);
       if (!n) throw new HttpError(404, "not_found", "Note not found");
-      return respond(200, { type: n.type, hasPassword: n.hasPassword, payload: n.payload, expiresAt: n.expiresAt.toISOString(), viewsLeft: n.maxViews - n.views }, cors);
+      return respond(200, { type: n.type, hasPassword: n.hasPassword, payload: n.payload, ...(n.attachment ? { attachment: n.attachment } : {}),
+        expiresAt: n.expiresAt.toISOString(), viewsLeft: n.maxViews - n.views }, cors);
     }
 
     // ── STATUS (sender only)
