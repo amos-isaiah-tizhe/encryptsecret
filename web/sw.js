@@ -2,7 +2,7 @@
 // Strategy: NETWORK-FIRST for pages/scripts/styles so security fixes reach users immediately
 // (the old cache-first worker could pin users to stale code); cache is only an offline fallback.
 // Never touched: /api/*, and the read pages (their URLs contain note IDs and must not be stored).
-const VERSION = "3.0.0";
+const VERSION = "3.0.1";
 const CACHE = `encryptsecret-${VERSION}`;
 const SHELL = [
   "/", "/index.html", "/encryptpass.html", "/pastebin.html", "/support.html", "/download.html", "/404.html",

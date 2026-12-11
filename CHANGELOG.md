@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.1
+
+### Changed
+- Updated contact email addresses across project documentation and application metadata.
+- Prepared the project for the v3.0.1 release.
+
 ## 3.0.0 — 2026-12-10
 ### Breaking
 - **Payload format v3.** Notes created before this deploy will not open (they are short-lived by design; at most 7 days). The new format keeps the paste language and file metadata *inside* the ciphertext. Servers older than 3.0.0 reject v3 notes.
