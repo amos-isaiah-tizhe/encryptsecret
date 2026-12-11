@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 Please **do not open a public issue**. Use GitHub's private reporting
-(**Security → Report a vulnerability** on this repository) or email amos-isaiah-tizhe@gmail.com
+(**Security → Report a vulnerability** on this repository) or email founder@onexportalhq.com
 with steps to reproduce. You'll get an acknowledgement within 72 hours.
 
 ## Scope
