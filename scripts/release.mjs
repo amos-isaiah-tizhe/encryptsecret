@@ -26,7 +26,16 @@ export function versionProblems(versions = readVersions(), changelog = read("CHA
   const problems = [], vals = Object.values(versions), want = versions["package.json"];
   if (new Set(vals).size !== 1) problems.push(`versions disagree: ${Object.entries(versions).map(([k, v]) => `${k}=${v}`).join(", ")}`);
   if (!/^\d+\.\d+\.\d+$/.test(want)) problems.push(`package.json version "${want}" is not MAJOR.MINOR.PATCH`);
-  if (!new RegExp(`^## ${want.replace(/\./g, "\\.")}\\b`, "m").test(changelog)) problems.push(`CHANGELOG.md has no "## ${want}" section`);
+  const hasChangelogEntry = changelog
+  .split(/\r?\n/)
+  .some((line) => {
+    const heading = /^##\s+(\S+)/.exec(line);
+    return heading?.[1] === want;
+  });
+
+if (!hasChangelogEntry) {
+  problems.push(`CHANGELOG.md has no "## ${want}" section`);
+}
   return problems;
 }
 
