@@ -31,3 +31,5 @@ mobile/ios/
 Thumbs.db
 .vscode/
 .idea/
+
+test-out.txt

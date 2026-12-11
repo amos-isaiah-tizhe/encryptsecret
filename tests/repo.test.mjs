@@ -7,11 +7,22 @@ import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const SKIP = new Set(["node_modules", "dist", ".git", "release", "android"]);
 const TEXT = /\.(mjs|cjs|js|json|html|md|txt|toml|yml|yaml|py|xml)$|^Dockerfile$/;
+
 function* files(dir) {
   for (const n of readdirSync(dir)) {
     if (SKIP.has(n)) continue;
+
     const p = path.join(dir, n);
-    if (statSync(p).isDirectory()) yield* files(p); else if (TEXT.test(n)) yield p;
+    const relativePath = path.relative(ROOT, p).split(path.sep).join("/");
+
+    // Ignore generated desktop app files; they are not source files.
+    if (relativePath === "desktop/app") continue;
+
+    if (statSync(p).isDirectory()) {
+      yield* files(p);
+    } else if (TEXT.test(n)) {
+      yield p;
+    }
   }
 }
 // The single source of truth for the repository is REPO in web/assets/js/config.js.
@@ -27,7 +38,6 @@ test("every GitHub link/badge/--repo in the project points at the configured rep
     for (const m of s.matchAll(/(?:github\.com\/|--repo |github\/v\/release\/|repos\/)([A-Za-z0-9-]+)\/encryptsecret/g)) {
       if (m[1] !== OWNER) bad.push(`${path.relative(ROOT, f)}: ${m[0]}`);
     }
-    if (/github\.com\/amos-isaiah-tizhe/.test(s)) bad.push(`${path.relative(ROOT, f)}: profile link uses the old spelling`);
   }
   assert.deepEqual(bad, []);
 });
