@@ -1,0 +1,12 @@
+# One line-ending convention on every OS. Generated files (web/_headers, the page partials) are compared
+# byte-for-byte by the tests, so Windows checkouts must not silently turn them into CRLF.
+* text=auto eol=lf
+*.png  binary
+*.jpg  binary
+*.ico  binary
+*.woff binary
+*.woff2 binary
+*.jks  binary
+*.apk  binary
+*.exe  binary
+*.zip  binary

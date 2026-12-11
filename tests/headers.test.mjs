@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { renderHeadersFile, CSP } from "../server/lib/security-headers.mjs";
 
 test("web/_headers is in sync with security-headers.mjs (run `node scripts/gen-headers.mjs`)", () => {
-  assert.equal(readFileSync(new URL("../web/_headers", import.meta.url), "utf8"), renderHeadersFile());
+  assert.equal(readFileSync(new URL("../web/_headers", import.meta.url), "utf8").replace(/\r\n/g, "\n"), renderHeadersFile());
 });
 test("CSP has no unsafe-inline/eval and no third-party script hosts", () => {
   assert.ok(!/unsafe-inline|unsafe-eval/.test(CSP));

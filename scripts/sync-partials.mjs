@@ -47,7 +47,7 @@ export function syncAll({ write = true } = {}) {
   const changed = [];
   for (const file of readdirSync(WEB).filter((f) => f.endsWith(".html"))) {
     const p = path.join(WEB, file);
-    const before = readFileSync(p, "utf8");
+    const before = readFileSync(p, "utf8").replace(/\r\n/g, "\n"); // CRLF checkouts (Windows) must not count as "out of sync"
     let after = before;
     for (const name of ["icons", "header", "footer"]) {
       const re = new RegExp(`(<!-- partial:${name} -->)[\\s\\S]*?(<!-- /partial:${name} -->)`);
