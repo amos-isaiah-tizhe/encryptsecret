@@ -1,6 +1,6 @@
 {
   "name": "encryptsecret-desktop",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "description": "EncryptSecret desktop app \u2014 end-to-end encrypted, self-destructing secrets.",
   "author": "Amos Isaiah Tizhe <founder@onexportalhq.com>",
