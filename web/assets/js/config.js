@@ -4,4 +4,4 @@
 export const API_BASE = "";
 export const SHARE_ORIGIN = "";
 export const SITE_URL = "https://encryptsecret.onexportalhq.com";
-export const REPO = "amosisaiahtizhe/encryptsecret";
+export const REPO = "amos-isaiah-tizhe/encryptsecret";

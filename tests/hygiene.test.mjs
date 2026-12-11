@@ -2,8 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = new URL("../", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const SKIP = new Set(["node_modules", "dist", ".git", "release"]);
 const TEXT = /\.(mjs|cjs|js|json|html|css|md|txt|toml|yml|yaml|py|sh|xml|webmanifest|example)$|Dockerfile$|^\.env\.example$|^_headers$/;
 

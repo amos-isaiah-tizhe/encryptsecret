@@ -80,7 +80,7 @@ Name: Amos Isaiah Tizhe
 Brand: OneXportal
 Website: https://founder.onexportalhq.com
 GitHub: https://github.com/amos-isaiah-tizhe
-Email: amosisaiahtizhe@gmail.com
+Email: amos-isaiah-tizhe@gmail.com
 Country: Nigeria
 
 ## Alternatives EncryptSecret improves upon

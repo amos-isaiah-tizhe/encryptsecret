@@ -2,13 +2,22 @@
 #   EncryptSecret-Setup.exe   Windows installer
 #   EncryptSecret.apk         signed Android package
 #   SHA256SUMS.txt            checksums (+ build-provenance attestations)
-# Trigger: push a tag like v2.0.0 (see docs/RELEASING.md). File names are stable on purpose so
-# https://github.com/<owner>/<repo>/releases/latest/download/<file> always works for the site's buttons.
+#
+# HOW TO USE (details in docs/RELEASING.md)
+#   • Dry run, no release:   Actions → Release → "Run workflow" on main. Builds both apps and attaches them to the
+#                            run page as artifacts so you can test them first.
+#   • Real release:          node scripts/release.mjs tag     (creates the tag v<version> from package.json and pushes it)
+#
+# File names are stable on purpose so that
+# https://github.com/<owner>/<repo>/releases/latest/download/<file> always works for the website's buttons.
 name: Release
 on:
   push: { tags: ["v*"] }
   workflow_dispatch:
 permissions: { contents: read }
+concurrency:
+  group: "release-${{ github.ref }}"
+  cancel-in-progress: false
 
 jobs:
   test:
@@ -19,7 +28,12 @@ jobs:
         with: { node-version: 22 }
       - name: Tag must match package.json version
         if: startsWith(github.ref, 'refs/tags/v')
-        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+        run: |
+          PKG="$(node -p "require('./package.json').version")"
+          if [ "v$PKG" != "$GITHUB_REF_NAME" ]; then
+            echo "::error title=Tag does not match package.json::You pushed tag '$GITHUB_REF_NAME' but package.json says version $PKG. Use tag v$PKG (run: node scripts/release.mjs tag), or bump the version in every file first. See docs/RELEASING.md."
+            exit 1
+          fi
       - run: npm install --no-audit --no-fund
       - run: npm test
 
@@ -39,14 +53,24 @@ jobs:
         working-directory: desktop
         shell: bash
         env:
-          # Optional Authenticode signing. Leave the secrets unset to build an unsigned installer.
-          CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
-          CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+          # Optional Authenticode signing. Without these secrets the installer is built UNSIGNED (still works).
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
         run: |
+          if [ -n "$WIN_CSC_LINK" ]; then
+            export CSC_LINK="$WIN_CSC_LINK" CSC_KEY_PASSWORD="$WIN_CSC_KEY_PASSWORD"
+            echo "Signing the installer with the provided certificate"
+          else
+            echo "::notice title=Unsigned Windows installer::No WIN_CSC_LINK secret: building an UNSIGNED installer. It works, but Windows SmartScreen will warn users until it is signed."
+          fi
           npm install --no-audit --no-fund
           npm run dist
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: desktop/release/EncryptSecret-Setup.exe, if-no-files-found: error }
+      - name: Keep build diagnostics if it failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: windows-debug, path: "desktop/release/builder-debug.yml\ndesktop/release/builder-effective-config.yaml", if-no-files-found: ignore }
 
   android:
     needs: test
@@ -57,16 +81,30 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
-      - name: Require signing secrets (an unsigned APK cannot be installed)
-        env: { KS: "${{ secrets.ANDROID_KEYSTORE_B64 }}" }
-        run: test -n "$KS" || { echo "::error::Set ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD (see docs/RELEASING.md)"; exit 1; }
+      - name: Check the signing secrets BEFORE spending 10 minutes on a build
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for v in KS_B64 KS_PASS KEY_ALIAS KEY_PASS; do
+            [ -n "${!v}" ] || { echo "::error title=Missing secret::The secret behind $v is empty or not set (names: ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD). See docs/RELEASING.md."; exit 1; }
+          done
+          # tolerant decode: ignores line breaks/spaces and PEM-style BEGIN/END lines (e.g. from `certutil -encode`)
+          printf '%s' "$KS_B64" | tr -d '\r\n\t ' | sed -E 's/-----[A-Z ]+-----//g' | base64 -d > "$RUNNER_TEMP/release.jks" \
+            || { echo "::error title=Keystore secret is not valid base64::Re-create ANDROID_KEYSTORE_B64 (see docs/RELEASING.md for the Windows command)."; exit 1; }
+          KS_PASS="$KS_PASS" keytool -list -keystore "$RUNNER_TEMP/release.jks" -alias "$KEY_ALIAS" -storepass:env KS_PASS > /dev/null 2>&1 \
+            || { echo "::error title=Keystore check failed::Could not open the keystore with that password and alias. Check ANDROID_KEYSTORE_PASSWORD and ANDROID_KEY_ALIAS against the values you used with keytool."; exit 1; }
+          echo "Keystore OK (alias '$KEY_ALIAS')"
       - name: Build web bundle
         run: node scripts/build-app.mjs
       - name: Create Android project
         working-directory: mobile
-        env: { VERSION: "${{ github.ref_type == 'tag' && github.ref_name || '' }}" }
+        env: { TAG_NAME: "${{ github.ref_type == 'tag' && github.ref_name || '' }}" }
         run: |
-          export VERSION="${VERSION#v}"
+          export VERSION="${TAG_NAME#v}"
           npm install --no-audit --no-fund
           npx cap add android
           node patch-android.mjs
@@ -77,7 +115,6 @@ jobs:
         run: ./gradlew assembleRelease --no-daemon
       - name: Align + sign
         env:
-          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
           KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
@@ -85,7 +122,6 @@ jobs:
           set -euo pipefail
           BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
           UNSIGNED="$(ls mobile/android/app/build/outputs/apk/release/*.apk | head -1)"
-          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
           "$BT/zipalign" -p -f 4 "$UNSIGNED" "$RUNNER_TEMP/aligned.apk"
           "$BT/apksigner" sign --ks "$RUNNER_TEMP/release.jks" --ks-key-alias "$KEY_ALIAS" \
             --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out EncryptSecret.apk "$RUNNER_TEMP/aligned.apk"
@@ -93,6 +129,10 @@ jobs:
           rm -f "$RUNNER_TEMP/release.jks"
       - uses: actions/upload-artifact@v4
         with: { name: android, path: EncryptSecret.apk, if-no-files-found: error }
+      - name: Keep build diagnostics if it failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: android-debug, path: "mobile/android/app/build/reports", if-no-files-found: ignore }
 
   publish:
     needs: [windows, android]
@@ -101,11 +141,13 @@ jobs:
     permissions: { contents: write, id-token: write, attestations: write }
     steps:
       - uses: actions/download-artifact@v4
-        with: { path: out, merge-multiple: true }
+        with: { path: out, merge-multiple: true }   # (debug artifacts only exist when a build failed, and then this job never runs)
       - name: Checksums
         working-directory: out
         run: sha256sum EncryptSecret-Setup.exe EncryptSecret.apk | tee SHA256SUMS.txt
-      - uses: actions/attest-build-provenance@v2
+      - name: Build-provenance attestation (nice to have; never blocks the release)
+        continue-on-error: true
+        uses: actions/attest-build-provenance@v2
         with: { subject-path: "out/EncryptSecret-Setup.exe\nout/EncryptSecret.apk" }
       - uses: softprops/action-gh-release@v2
         with:
@@ -115,3 +157,10 @@ jobs:
             out/SHA256SUMS.txt
           generate_release_notes: true
           fail_on_unmatched_files: true
+      - name: Summary
+        run: |
+          {
+            echo "### Released ${GITHUB_REF_NAME}"
+            echo "- Windows: https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/EncryptSecret-Setup.exe"
+            echo "- Android: https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/EncryptSecret.apk"
+          } >> "$GITHUB_STEP_SUMMARY"

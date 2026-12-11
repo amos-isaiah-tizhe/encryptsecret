@@ -8,7 +8,7 @@
 **End-to-end encrypted secrets that vanish after reading.**
 Notes · files · passwords · syntax-highlighted pastes — in the browser, on Windows, on Android, or from the command line.
 
-[![Release](https://img.shields.io/github/v/release/amosisaiahtizhe/encryptsecret?display_name=tag)](https://github.com/amos-isaiah-tizhe/encryptsecret/releases/latest)
+[![Release](https://img.shields.io/github/v/release/amos-isaiah-tizhe/encryptsecret?display_name=tag)](https://github.com/amos-isaiah-tizhe/encryptsecret/releases/latest)
 [![CI](https://github.com/amos-isaiah-tizhe/encryptsecret/actions/workflows/ci.yml/badge.svg)](https://github.com/amos-isaiah-tizhe/encryptsecret/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -29,12 +29,12 @@ Read [THREAT_MODEL.md](THREAT_MODEL.md) for exactly what is and isn't protected.
 
 ## Features
 
-|                |                                                                                                                                                                                                                                                                                       |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Tools**      | EncryptNote (text **+ one encrypted file, up to 3 MB**), EncryptPass (passwords, built-in generator), Private Pastebin (up to 20,000 chars, **syntax highlighting for 16 languages**)                                                                                                 |
-| **Control**    | Expiry 1 h–7 days · view limit 1–10 · optional lock password · sender "opened?" receipt · QR code for the link                                                                                                                                                                        |
-| **Hardening**  | Atomic burn-after-read · server-side rate limits · no IP stored · **no third-party requests** (self-hosted fonts and icons) · strict CSP (no inline script/style) · padded ciphertext · file/paste metadata encrypted · auto-hide + clipboard clear · screenshot blocking in the apps |
-| **Everywhere** | Responsive website/PWA (mobile slide-in menu) · Windows installer · Android APK · `encryptsecret` CLI · self-host with Docker                                                                                                                                                         |
+| | |
+|---|---|
+| **Tools** | EncryptNote (text **+ one encrypted file, up to 3 MB**), EncryptPass (passwords, built-in generator), Private Pastebin (up to 20,000 chars, **syntax highlighting for 16 languages**) |
+| **Control** | Expiry 1 h–7 days · view limit 1–10 · optional lock password · sender "opened?" receipt · QR code for the link |
+| **Hardening** | Atomic burn-after-read · server-side rate limits · no IP stored · **no third-party requests** (self-hosted fonts and icons) · strict CSP (no inline script/style) · padded ciphertext · file/paste metadata encrypted · auto-hide + clipboard clear · screenshot blocking in the apps |
+| **Everywhere** | Responsive website/PWA (mobile slide-in menu) · Windows installer · Android APK · `encryptsecret` CLI · self-host with Docker |
 
 ## Architecture
 
@@ -92,7 +92,7 @@ Links created by the CLI and the website are interchangeable (same crypto module
 
 ## Releases
 
-Tag `vX.Y.Z` → GitHub Actions builds the Windows installer and signed APK and publishes them under **Releases**. See [docs/RELEASING.md](docs/RELEASING.md).
+Run `node scripts/release.mjs tag` → GitHub Actions builds the Windows installer and signed APK and publishes them under **Releases**. See [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Security
 

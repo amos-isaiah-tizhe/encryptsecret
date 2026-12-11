@@ -2,4 +2,4 @@
 
 We follow the [Contributor Covenant v2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
 In short: be respectful, assume good faith, no harassment or discrimination. Report problems to
-amosisaiahtizhe@gmail.com; maintainers will handle reports confidentially.
+amos-isaiah-tizhe@gmail.com; maintainers will handle reports confidentially.

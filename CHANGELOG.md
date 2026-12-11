@@ -18,6 +18,10 @@
 - Dates, FAQ and privacy text updated (attachments; no third-party fonts).
 
 ### Fixed
+- **Release tooling** (found while publishing the first release): `docs/RELEASING.md` used a wrong example tag, which made the Release workflow stop at its first check. The tag is now derived from `package.json` by `node scripts/release.mjs tag` (and a test checks that every version number agrees); the tag check explains itself; the Android keystore is validated *before* the long build and tolerates base64 produced on Windows; missing Windows signing secrets no longer matter; build provenance can't block a release; failed builds attach diagnostics; a manual "Run workflow" dry run builds both apps without releasing. The workflow file also had an invalid `${{ }}` inside an inline YAML map, which would have made GitHub reject it.
+- All GitHub links, badges and `--repo` examples use the owner `amos-isaiah-tizhe` (a test now enforces one owner everywhere).
+- Tests failed on Windows (`C:\C:\Users\…` paths and CRLF checkouts); fixed, and `.gitattributes` pins LF line endings.
+- The Android patch script is now tolerant of Capacitor template differences and is tested.
 - `read-pastebin.html` never closed its `<header>` (the page body was nested inside it).
 - Self-host server capped request bodies at 500 KB (would have broken files above ~350 KB); it now uses the API's own cap and answers 413.
 - Mobile horizontal scroll on the create pages (grid track stretched by nowrap mockup content).

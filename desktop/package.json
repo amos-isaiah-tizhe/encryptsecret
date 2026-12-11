@@ -3,7 +3,7 @@
   "version": "3.0.0",
   "private": true,
   "description": "EncryptSecret desktop app \u2014 end-to-end encrypted, self-destructing secrets.",
-  "author": "Amos Isaiah Tizhe <amosisaiahtizhe@gmail.com>",
+  "author": "Amos Isaiah Tizhe <amos-isaiah-tizhe@gmail.com>",
   "license": "MIT",
   "main": "main.cjs",
   "scripts": {

@@ -2,10 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { syncAll } from "../scripts/sync-partials.mjs";
 import { CSP } from "../server/lib/security-headers.mjs";
 
-const ROOT = new URL("../", import.meta.url).pathname, WEB = path.join(ROOT, "web");
+const ROOT = fileURLToPath(new URL("../", import.meta.url)), WEB = path.join(ROOT, "web");
 const pages = readdirSync(WEB).filter((f) => f.endsWith(".html") && !f.startsWith("google") && f !== "404.html");
 const read = (f) => readFileSync(path.join(WEB, f), "utf8");
 

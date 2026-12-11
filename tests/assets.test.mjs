@@ -2,8 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const WEB = new URL("../web/", import.meta.url).pathname;
+const WEB = fileURLToPath(new URL("../web/", import.meta.url));
 const exists = (p) => existsSync(path.join(WEB, p.replace(/^\//, "").split(/[?#]/)[0]));
 const pages = readdirSync(WEB).filter((f) => f.endsWith(".html") && !f.startsWith("google"));
 
