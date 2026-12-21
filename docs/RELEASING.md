@@ -14,11 +14,14 @@ both files, because GitHub's `/releases/latest/download/…` only serves files a
 # 1. (optional but recommended) dry run: build both apps without releasing anything
 #    GitHub → Actions → Release → "Run workflow" → branch: main. Download the artifacts from the run page and test them.
 
-# 2. release: the tag is derived from package.json, so it can never mismatch
+# 2. prepare: sets the version everywhere in one go, then you describe the release in CHANGELOG.md
+node scripts/release.mjs bump 3.0.2 # (on a branch; commit + PR + merge to main, then `git pull`)
+
+# 3. release: the tag is derived from package.json, so it can never mismatch
 node scripts/release.mjs check      # verifies versions, CHANGELOG, clean + pushed main, free tag
 node scripts/release.mjs tag        # asks, then creates and pushes v<version>
 
-# 3. watch it: Actions → Release (10–20 min). When green, the Release appears with 3 files.
+# 4. watch it: Actions → Release (10–20 min). When green, the Release appears with 3 files.
 ```
 
 ## One-time setup
@@ -59,10 +62,18 @@ Run `npm install` once in the repo root, `desktop/` and `mobile/` and commit the
 
 ## Cutting a release, step by step
 
-1. Bump the version **everywhere** (`package.json`, `desktop/package.json`, `mobile/package.json`, `VERSION` in `web/sw.js`) and add a `## X.Y.Z` section to `CHANGELOG.md`. Tests and `release.mjs check` fail if any of these disagree.
-2. Commit, merge to `main`, `git pull`.
-3. `node scripts/release.mjs tag`.
-4. The workflow runs `npm test`, builds `EncryptSecret-Setup.exe` (Windows runner) and a signed `EncryptSecret.apk` (Linux runner), writes `SHA256SUMS.txt`, attests provenance (best-effort) and publishes the Release. **All three files or nothing**: it never publishes a half-release.
+1. **Set the version everywhere.** On a release branch (`git switch -c chore/prepare-v3.0.2`):
+   ```powershell
+   node scripts/release.mjs bump 3.0.2
+   ```
+   One command edits all eight places a version lives (`package.json` ×3, `package-lock.json` ×3, `VERSION` in `web/sw.js`), changing only the version strings, and inserts a dated `## 3.0.2` stub in `CHANGELOG.md`. It is all-or-nothing, refuses bad or older versions, and is safe to re-run (running it with the *current* version repairs drifted lockfiles).
+2. **Describe the release.** Replace the `TODO` line in `CHANGELOG.md` with what actually changed. `npm test` and `release.mjs check` refuse to pass while the TODO is there.
+3. `npm test`, then commit these **eight** files, push, open a pull request, merge to `main`, `git pull`:
+   `CHANGELOG.md`, `package.json`, `package-lock.json`, `desktop/package.json`, `desktop/package-lock.json`, `mobile/package.json`, `mobile/package-lock.json`, `web/sw.js`.
+4. **Dry run (recommended whenever build tooling changed, and always before the first release of a new platform):** GitHub → Actions → Release → *Run workflow* → `main`. It builds both apps without publishing. Skip it only for releases that touch just the website or docs.
+5. `node scripts/release.mjs check`, then `node scripts/release.mjs tag`.
+6. The workflow runs `npm test`, builds `EncryptSecret-Setup.exe` (Windows runner) and a signed `EncryptSecret.apk` (Linux runner), writes `SHA256SUMS.txt`, attests provenance (best-effort) and publishes the Release. **All three files or nothing**: it never publishes a half-release.
+7. If the tag push is rejected, look at Settings → Rules: a tag ruleset may be restricting `v*` tags.
 
 Verify a download: `sha256sum -c SHA256SUMS.txt` (Windows: `Get-FileHash <file> -Algorithm SHA256`), and `gh attestation verify <file> --repo amos-isaiah-tizhe/encryptsecret`.
 
@@ -83,18 +94,21 @@ Verify a download: `sha256sum -c SHA256SUMS.txt` (Windows: `Get-FileHash <file> 
 A re-run of a failed workflow uses the **same commit**, so fix the problem on `main` first. Then remove the old tag and tag again:
 
 ```powershell
-git tag -d v2.0.1                       # local   (use the tag you pushed)
-git push origin --delete v2.0.1         # GitHub
+git tag -d v3.0.2                       # local   (use the tag you pushed)
+git push origin --delete v3.0.2         # GitHub
 git checkout main; git pull
 node scripts/release.mjs tag            # creates v<version> on the fixed commit
 ```
 (If only a *secret* was wrong, fix the secret and use **Re-run failed jobs** on the same run: no new tag needed.)
 
+**Never move or delete a tag after its Release has been published.** People may already have downloaded those files, and their checksums and attestations point at that commit. If a published release is bad, edit its notes to say so, and ship the next patch version (`bump` to the next number) instead.
+
 ## Building locally on Windows
 
-- **`electron failed to install correctly`**: newer npm blocks install scripts. Run `npm install-scripts approve electron` (npm's own suggestion), or run the script directly: `node node_modules/electron/install.js`.
-- **`Cannot create symbolic link: A required privilege is not held`** during `npm run dist`: Windows needs permission to create symlinks while electron-builder unpacks its tools. Turn on **Settings → For developers → Developer Mode**, or run the terminal as Administrator, then delete `%LOCALAPPDATA%\electron-builder\Cache\winCodeSign` and retry. (GitHub's Windows runners don't have this problem.)
-- Dev run: `cd desktop; npm install; npm run start`. Installer: `npm run dist` → `desktop\release\EncryptSecret-Setup.exe`.
+- Dev run: `cd desktop; npm install; npm run start`. Installer: `npm run dist` → `desktop\release\EncryptSecret-Setup.exe`. With electron-builder 26 this works without Developer Mode or an administrator terminal.
+- **`electron failed to install correctly`**: newer npm can block install scripts. Run `npm install-scripts approve electron` (npm's own suggestion), or `node node_modules/electron/install.js`.
+- **`Cannot create symbolic link: A required privilege is not held`**: only seen with electron-builder 25 and older. If it ever returns, turn on Developer Mode (Settings → For developers) or use an administrator terminal, then delete `%LOCALAPPDATA%\electron-builder\Cache\winCodeSign` and retry.
+- Electron is bundled in the installer, so keep it on a **supported major version**: Electron only patches its latest few majors, and Dependabot won't jump majors for you. Review `desktop/package.json` before each release.
 
 ## iOS
 No direct-install equivalent of an APK. iPhone/iPad users use "Add to Home Screen". A real App Store app needs a paid Apple Developer account.
