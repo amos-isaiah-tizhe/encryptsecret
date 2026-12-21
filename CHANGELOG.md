@@ -1,10 +1,10 @@
 # Changelog
 
-## 3.0.1
-
+## 3.0.1 — 2026-12-20
 ### Changed
-- Updated contact email addresses across project documentation and application metadata.
-- Prepared the project for the v3.0.1 release.
+- Windows app upgraded to Electron 45 and electron-builder 26 (Electron 34 was out of support); the installer now builds without Developer Mode.
+- MongoDB driver upgraded to 7.x.
+- Contact email addresses and social-media links updated across the site and documentation.
 
 ## 3.0.0 — 2026-12-10
 ### Breaking
@@ -33,9 +33,7 @@
 - Mobile horizontal scroll on the create pages (grid track stretched by nowrap mockup content).
 - Font preload hints were missing from seven pages; asset paths are now root-absolute everywhere.
 - A flaky metadata test (random base64 occasionally contained "pdf").
-### Fixed
 - Netlify build failed at the secrets scan because the value of `MONGODB_DB` (`encryptsecret`) matches the project name used throughout the repo. `netlify.toml` now omits only that key from scanning; real secrets stay scanned. Added tests that guard this and block committed database credentials.
-
 
 ## 2.1.0 — 2026-12-08
 ### Changed
