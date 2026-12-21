@@ -1,10 +1,13 @@
 # Changelog
 
+
 ## 3.0.1 — 2026-12-20
+
 ### Changed
-- Windows app upgraded to Electron 45 and electron-builder 26 (Electron 34 was out of support); the installer now builds without Developer Mode.
+- Windows app upgraded to Electron 45 and electron-builder 26.
 - MongoDB driver upgraded to 7.x.
 - Contact email addresses and social-media links updated across the site and documentation.
+
 
 ## 3.0.0 — 2026-12-10
 ### Breaking
