@@ -15,6 +15,6 @@
     "build:app": "node scripts/build-app.mjs"
   },
   "dependencies": {
-    "mongodb": "^7.10.0"
+    "mongodb": "^7.10.1"
   }
 }
