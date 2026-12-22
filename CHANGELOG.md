@@ -1,11 +1,19 @@
 # Changelog
 
+## 3.0.2 — 2026-12-22
+
+### Security
+- Upgrade Electron from 34 to 45 to address the outdated desktop runtime.
+
+### Changed
+- Upgrade electron-builder from 25 to 26.
+- Repair and synchronize desktop dependency lockfiles.
 
 ## 3.0.1 — 2026-12-20
 
 ### Changed
-- Windows app upgraded to Electron 45 and electron-builder 26.
-- MongoDB driver upgraded to 7.x.
+- Windows app upgraded to Electron 34 and electron-builder 25.1.8.
+- MongoDB driver upgraded to 7.10.0.
 - Contact email addresses and social-media links updated across the site and documentation.
 
 
