@@ -18,6 +18,20 @@ Notes · files · passwords · syntax-highlighted pastes — in the browser, on 
 
 </div>
 
+# EncryptSecret
+
+**My second project while learning JavaScript. Built to explore what is possible with code, security, and creativity.**
+
+EncryptSecret started as a learning project and evolved into a multi-platform, end-to-end encrypted secret-sharing application.
+
+It allows users to securely share sensitive notes, files, passwords, and code snippets that automatically disappear after being read.
+
+What began as an opportunity to improve my JavaScript skills became a much bigger engineering challenge involving browser cryptography, backend architecture, desktop development, Android development, command-line tools, automated testing, and deployment.
+
+Today, EncryptSecret brings these capabilities together across the web, Windows, Android, and the terminal.
+
+**The idea is simple: share privately, stay in control, and leave nothing behind.**
+
 ## How it works
 
 1. Your message is encrypted **in your device** with AES-256-GCM (Web Crypto). The server only ever stores ciphertext.
